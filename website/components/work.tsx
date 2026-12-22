@@ -9,8 +9,9 @@ import { motion } from "motion/react";
 import { ArrowLeft, ArrowRight, ArrowUpRight, Globe, Layers, LayoutDashboard, Smartphone, X, type LucideIcon } from "lucide-react";
 import { QUOTE, type Product, type Project } from "@/lib/content";
 import { projectConveyorCard, smootherstep, subscribeBeltPose, type MobiusPose } from "@/lib/ribbon";
-import { mobileBeltPosition, stretchOf } from "@/lib/belt-steps";
+import { stretchOf } from "@/lib/belt-steps";
 import { glideTo, scrollToId } from "@/lib/scroll";
+import { usePhone } from "@/lib/use-media";
 import { useStill } from "@/lib/use-still";
 import { cn } from "@/lib/utils";
 import Spotlight from "./spotlight";
@@ -28,22 +29,14 @@ const kinds: Record<Product["kind"], { icon: LucideIcon; one: string; many: stri
 /* Our work. Wide screens: the ring of the hero lies down into a wide gold belt that carries the projects. The section is
    pinned while the reader scrolls smoothly through the projects, and the belt and the cards move as one thing
    (subscribeBeltPose). Clicking a side card brings it to the middle; clicking the middle one opens it.
-   Phones: the same ring opens into a band behind a pinned row that glides horizontally as the reader scrolls; the first
-   three projects show with a "View more projects" card that expands the rest in place.
+   Phones: a row of cards to swipe, over a picture of the belt. The page is never held and no script runs on scroll; the
+   first three projects show with a "View more projects" card that expands the rest in place.
    Reduced motion: a plain grid. Pictures never change by themselves; everything a project holds is in its popup. */
 export default function Work({ projects }: { projects: Project[] }) {
   const still = useStill();
-  const [isDesktop, setIsDesktop] = useState<boolean | null>(null);
+  const phone = usePhone();
 
-  useEffect(() => {
-    const mq = window.matchMedia("(min-width: 768px)");
-    const sync = () => setIsDesktop(mq.matches);
-    sync();
-    mq.addEventListener("change", sync);
-    return () => mq.removeEventListener("change", sync);
-  }, []);
-
-  if (still || isDesktop === false) {
+  if (still || phone) {
     return <WorkMobile projects={projects} staticGrid={still} />;
   }
 
@@ -53,42 +46,27 @@ export default function Work({ projects }: { projects: Project[] }) {
 const MOBILE_INITIAL_COUNT = 3;
 
 function WorkMobile({ projects, staticGrid }: { projects: Project[]; staticGrid: boolean }) {
-  const sectionRef = useRef<HTMLElement>(null);
-  const trackRef = useRef<HTMLUListElement>(null);
+  const rowRef = useRef<HTMLUListElement>(null);
   const [showAll, setShowAll] = useState(false);
+  const [at, setAt] = useState(0); // the card in the middle
 
   const hasMore = !showAll && projects.length > MOBILE_INITIAL_COUNT;
   const visibleProjects = hasMore ? projects.slice(0, MOBILE_INITIAL_COUNT) : projects;
   const remaining = projects.length - MOBILE_INITIAL_COUNT;
   const slotCount = hasMore ? MOBILE_INITIAL_COUNT + 1 : projects.length;
 
-  // Use the same scroll sample as the gold band. One step is a card plus its gap.
   useEffect(() => {
-    const track = trackRef.current;
-    if (!track || staticGrid) return;
-    return subscribeBeltPose(({ beltPos, isDesktop }) => {
-      if (!isDesktop) track.style.transform = `translate3d(calc(-1 * ${beltPos} * (min(84vw, 400px) + 1rem)), 0, 0)`;
-    });
-  }, [staticGrid]);
-
-  // Proximity snapping can leave a slow drag halfway between two cards.
-  useEffect(() => {
-    const section = sectionRef.current;
-    if (!section || staticGrid) return;
-    const settle = () => {
-      const rect = section.getBoundingClientRect();
-      const position = mobileBeltPosition(rect, slotCount);
-      if (position <= 0 || position >= slotCount - 1) return;
-      const delta = (Math.round(position) - position) * rect.height / slotCount;
-      if (Math.abs(delta) > 1) window.scrollBy({ top: delta, behavior: "smooth" });
-    };
-    document.addEventListener("scrollend", settle);
-    return () => document.removeEventListener("scrollend", settle);
+    const row = rowRef.current;
+    if (!row || staticGrid) return;
+    const cards = [...row.children];
+    const io = new IntersectionObserver((entries) => entries.forEach((e) => e.isIntersecting && setAt(cards.indexOf(e.target))), { root: row, threshold: 0.6 });
+    cards.forEach((c) => io.observe(c));
+    return () => io.disconnect();
   }, [slotCount, staticGrid]);
 
   if (staticGrid) {
     return (
-      <section ref={sectionRef} id="work" data-belt-count={projects.length} aria-labelledby="work-h" className="relative z-[10] bg-bg py-16 sm:py-24">
+      <section id="work" aria-labelledby="work-h" className="relative z-[10] bg-bg py-16 sm:py-24">
         <div className="mx-auto w-full max-w-[1240px] px-5 sm:px-8">
           <h2 id="work-h" className="mb-8 text-[clamp(2rem,4vw,3.25rem)] leading-[1.06] tracking-[-0.03em] text-ink">
             Our work
@@ -106,58 +84,50 @@ function WorkMobile({ projects, staticGrid }: { projects: Project[]; staticGrid:
   }
 
   return (
-    <section
-      ref={sectionRef}
-      id="work"
-      data-belt-count={slotCount}
-      aria-labelledby="work-h"
-      className="relative z-[10] scroll-mt-[-88px]"
-      style={{ height: `${slotCount * 100}svh` }}
-    >
-      {Array.from({ length: slotCount }, (_, i) => (
-        <span key={i} aria-hidden="true" className="absolute h-px w-px snap-start snap-always" style={{ top: `calc(${i * 100}svh + 88px)` }} />
-      ))}
-      <div className="sticky top-0 flex h-[100svh] flex-col justify-center overflow-x-clip pt-[76px] pb-[88px]">
-        <div data-work-head className="mx-auto mb-12 w-full max-w-[1240px] px-5 sm:mb-14 sm:px-8">
-          <h2 id="work-h" className="text-[clamp(2rem,4vw,3.25rem)] leading-[1.06] tracking-[-0.03em] text-ink">
-            Our work
-          </h2>
-        </div>
+    <section id="work" aria-labelledby="work-h" className="relative z-[10] scroll-mt-[-56px] pt-20 pb-4">
+      <h2 id="work-h" className="mx-auto mb-8 w-full max-w-[1240px] px-5 text-[clamp(2rem,4vw,3.25rem)] leading-[1.06] tracking-[-0.03em] text-ink sm:px-8">
+        Our work
+      </h2>
 
-        <div data-belt-row className="relative w-full overflow-x-clip">
-          <ul
-            ref={trackRef}
-            className="flex items-stretch gap-4 will-change-transform"
-            style={{ paddingInline: "max(20px, calc(50% - min(42vw, 200px)))" }}
-          >
-            {visibleProjects.map((p) => (
-              <li key={p.customer} className="w-[84vw] max-w-[400px] shrink-0">
-                <div className="h-full">
-                  <ProjectCard project={p} />
-                </div>
-              </li>
-            ))}
-            {hasMore ? (
-              <li className="w-[84vw] max-w-[400px] shrink-0">
-                <div className="flex h-full flex-col items-center justify-center rounded-card border border-line-strong bg-raised p-8 text-center shadow-soft">
-                  <span aria-hidden="true" className="grid size-12 place-items-center rounded-full border border-champagne/60 bg-champagne-wash text-champagne-ink">
-                    <Layers className="size-5" strokeWidth={1.75} />
-                  </span>
-                  <h3 className="mt-4 font-display text-[1.4rem] leading-tight font-bold tracking-[-0.02em] text-ink">
-                    More projects
-                  </h3>
-                  <p className="mt-2 max-w-[26ch] text-[0.95rem] leading-relaxed text-ink-soft">
-                    {remaining} more {remaining === 1 ? "project" : "projects"} to explore.
-                  </p>
-                  <Button type="button" onClick={() => setShowAll(true)} className="mt-6">
-                    View more projects
-                    <ArrowRight className="size-4 transition-transform duration-300 ease-out-quart group-hover/btn:translate-x-0.5" strokeWidth={1.75} aria-hidden />
-                  </Button>
-                </div>
-              </li>
-            ) : null}
-          </ul>
-        </div>
+      {/* The gold belt is a picture of the one on wide screens. The row over it is moved by the browser alone. */}
+      <div className="bg-[url(/work/belt.webp)] bg-[length:100%_100%]">
+        <ul
+          ref={rowRef}
+          className="flex snap-x snap-mandatory items-stretch gap-4 overflow-x-auto overscroll-x-contain py-7 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
+          style={{ paddingInline: "max(20px, calc(50% - min(42vw, 200px)))" }}
+        >
+          {visibleProjects.map((p) => (
+            <li key={p.customer} className="w-[84vw] max-w-[400px] shrink-0 snap-center">
+              <div className="h-full">
+                <ProjectCard project={p} />
+              </div>
+            </li>
+          ))}
+          {hasMore ? (
+            <li className="w-[84vw] max-w-[400px] shrink-0 snap-center">
+              <div className="flex h-full flex-col items-center justify-center rounded-card border border-line-strong bg-raised p-8 text-center shadow-soft">
+                <span aria-hidden="true" className="grid size-12 place-items-center rounded-full border border-champagne/60 bg-champagne-wash text-champagne-ink">
+                  <Layers className="size-5" strokeWidth={1.75} />
+                </span>
+                <h3 className="mt-4 font-display text-[1.4rem] leading-tight font-bold tracking-[-0.02em] text-ink">
+                  More projects
+                </h3>
+                <p className="mt-2 max-w-[26ch] text-[0.95rem] leading-relaxed text-ink-soft">
+                  {remaining} more {remaining === 1 ? "project" : "projects"} to explore.
+                </p>
+                <Button type="button" onClick={() => setShowAll(true)} className="mt-6">
+                  View more projects
+                  <ArrowRight className="size-4 transition-transform duration-300 ease-out-quart group-hover/btn:translate-x-0.5" strokeWidth={1.75} aria-hidden />
+                </Button>
+              </div>
+            </li>
+          ) : null}
+        </ul>
+      </div>
+      <div aria-hidden="true" className="mt-5 flex justify-center gap-2">
+        {Array.from({ length: slotCount }, (_, i) => (
+          <span key={i} className={cn("h-1.5 rounded-full transition-[width,background-color]", i === at ? "w-6 bg-champagne" : "w-1.5 bg-line-strong")} />
+        ))}
       </div>
     </section>
   );
@@ -282,8 +252,9 @@ function WorkConveyorBelt({ projects }: { projects: Project[] }) {
       id="work"
       data-belt-count={count}
       aria-labelledby="work-h"
-      className="relative z-[10] scroll-mt-[-88px]"
-      style={{ height: `calc(100svh + ${count * 62}svh)` }}
+      // before the script arrives a phone gets this too: keep about the height of its own version, so the page does not jump
+      className="relative z-[10] scroll-mt-[-88px] h-(--stretch) max-md:h-[700px] max-md:overflow-hidden"
+      style={{ ["--stretch" as string]: `calc(100svh + ${count * 62}svh)` }}
     >
       <div className="sticky top-0 flex h-[100svh] flex-col overflow-x-clip pt-[84px] pb-6 sm:pb-8">
         <div

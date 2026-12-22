@@ -136,14 +136,30 @@ export default function Nav() {
   useEffect(() => {
     // Page order. The last two are not in the menu, but reading them must end the mark on the one before.
     const ids = [...nav.map((n) => n.href), "#faq", "#quote"];
-    const on = () => {
-      setScrolled(window.scrollY > 12);
-      const line = window.innerHeight * 0.4;
-      setHere(ids.filter((id) => (document.querySelector(id)?.getBoundingClientRect().top ?? Infinity) <= line).pop() ?? "");
-    };
+    const on = () => setScrolled(window.scrollY > 12);
     on();
     window.addEventListener("scroll", on, { passive: true });
-    return () => window.removeEventListener("scroll", on);
+    // A section counts as reached once its top passes 40% of the screen. The observer tells us when that happens, so
+    // nothing is measured while the page scrolls.
+    const reached = new Set<string>();
+    const io = new IntersectionObserver(
+      (entries) => {
+        for (const e of entries) {
+          if (e.isIntersecting) reached.add(`#${e.target.id}`);
+          else reached.delete(`#${e.target.id}`);
+        }
+        setHere(ids.filter((id) => reached.has(id)).pop() ?? "");
+      },
+      { rootMargin: "100000px 0px -60% 0px" },
+    );
+    ids.forEach((id) => {
+      const el = document.querySelector(id);
+      if (el) io.observe(el);
+    });
+    return () => {
+      window.removeEventListener("scroll", on);
+      io.disconnect();
+    };
   }, []);
 
   useEffect(() => clearTimers, [clearTimers]);
@@ -208,7 +224,7 @@ export default function Nav() {
           panelOpen
             ? "bg-bg shadow-[0_1px_0_var(--color-line)]"
             : scrolled
-              ? "bg-bg/84 shadow-[0_1px_0_var(--color-line)] backdrop-blur-md"
+              ? "bg-bg shadow-[0_1px_0_var(--color-line)] lg:bg-bg/84 lg:backdrop-blur-md" // no blur on phones: it is worked out again on every scrolled frame
               : "bg-transparent",
         )}
       >

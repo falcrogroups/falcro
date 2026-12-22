@@ -19,7 +19,7 @@ import {
   smootherstep,
   type MobiusPose,
 } from "@/lib/ribbon";
-import { GLIDE_END, GLIDE_START, mobileBeltPosition } from "@/lib/belt-steps";
+import { GLIDE_END, GLIDE_START } from "@/lib/belt-steps";
 import { RING_AT, ringIntro } from "@/lib/intro";
 import HeroRibbon from "./hero-ribbon";
 
@@ -30,6 +30,8 @@ import HeroRibbon from "./hero-ribbon";
   - Morph (#top -> #work): pivots smoothly backward into a STATIONARY horizontal stadium Möbius conveyor belt.
   - Showcase (#work): the Möbius frame stays completely still (rotY = 0); only its brushed-bronze surface ribs,
     edge sheen, and project cards glide smoothly along loop parameter u inside the belt's broad flat width.
+  - Phones: none of that. The layer stands at the top of the page and scrolls away with the hero, so the browser moves
+    it and no script runs on scroll; components/work.tsx shows a picture of the belt behind its row of cards.
   - Exit: coils gently inward and dissolves into cream past #work, pausing rAF to save GPU.
 */
 // The hero ring against the height of the hero: its size, and how far its centre is below the header (in its own units).
@@ -79,8 +81,9 @@ export default function MobiusStage() {
 
     const measureTarget = () => {
       const vpW = window.innerWidth;
-      const vpH = window.innerHeight;
       const isDesktop = vpW >= 768;
+      // the layer on a phone has a fixed height: the screen's own changes as the address bar comes and goes
+      const vpH = isDesktop ? window.innerHeight : (layerRef.current?.clientHeight ?? window.innerHeight);
       const isPhone = vpW < 640;
 
       const heroEl = document.getElementById("top");
@@ -90,7 +93,8 @@ export default function MobiusStage() {
 
       const heroRect = heroEl?.getBoundingClientRect();
       const navH = 72;
-      const heroTop = heroRect?.top ?? navH;
+      // from the top of the layer: of the screen when it is fixed, of the page on a phone
+      const heroTop = (heroRect?.top ?? navH) + (isDesktop ? 0 : window.scrollY);
       const heroH = Math.max(220, Math.min(heroRect?.height ?? vpH, vpH - navH - 52));
 
       // px per ring unit: the ring is about 2.3 units wide and 1.9 high. On a phone it is an arch above the headline.
@@ -114,44 +118,10 @@ export default function MobiusStage() {
       target.cardWidthPx = cardWidthPx;
       target.cardHeightPx = cardHeightPx;
 
-      // Phones: as the hero leaves, the ring lies down into a band behind the pinned row of cards and its sheen tracks scroll.
-      const row = !reduce && !isDesktop ? workEl?.querySelector("[data-belt-row]")?.getBoundingClientRect() : null;
-      if (row && heroRect) {
-        const k = smootherstep(vpH * 0.94, vpH * 0.4, row.top);
-        const workRect = workEl?.getBoundingClientRect();
-        const mBeltPos = workRect ? mobileBeltPosition(workRect, projectCount) : 0;
-        const mProg = mBeltPos / Math.max(1, projectCount - 1);
-        const tilt = 0.08;
-        const rz = 0.5;
-        const front = rz * (1 - CONVEYOR_FLAT_K) * Math.cos(tilt);
-        const persp = DEFAULT_VIEW.distance / (DEFAULT_VIEW.distance - front);
-        const halfW = 0.84;
-        const scale = (row.height + 56) / (2 * halfW * persp);
-        const drop = rz * (1 - CONVEYOR_FLAT_K) * Math.sin(tilt) * scale * persp;
-        target.morph = k;
-        target.exit = 0;
-        target.beltPos = mBeltPos;
-        target.beltOffset = mBeltPos * CONVEYOR_SPACING_RAD;
-        target.rotY = mix(DEFAULT_VIEW.rotY, 0, k);
-        target.ellipseRx = mix(ELLIPSE_RX, 2.2, k);
-        target.ellipseRy = mix(ELLIPSE_RY, rz, k);
-        target.halfWidth = mix(HALF_WIDTH, halfW, k);
-        target.halfThick = mix(HALF_THICKNESS, RAIL_HALF_THICKNESS, k);
-        target.planeTilt = mix(HERO_TILT, -Math.PI * 0.5, k);
-        target.camTiltX = mix(DEFAULT_VIEW.rotX, tilt, k);
-        target.camTiltZ = Math.sin(k * Math.PI) * 0.05;
-        target.cameraDistance = mix(HERO_DISTANCE, DEFAULT_VIEW.distance, k);
-        target.centerX = heroCx;
-        target.centerY = mix(heroCy, row.top + row.height * 0.5 - drop, k);
-        target.pxScale = mix(heroPxScale, scale, k);
-        target.filamentS = mProg * Math.PI * 4.0;
-        target.active = row.bottom > -80;
-        return;
-      }
-
-      // Reduced motion: the ring stays as it is in the hero and is gone before #work.
+      // Phones: the ring is part of the page and scrolls away with the hero. Reduced motion: it stays as it is in the
+      // hero and is gone before #work.
       if (reduce || !isDesktop || !workEl) {
-        const heroExit = heroRect ? smootherstep(vpH * 0.55, vpH * 0.08, heroRect.bottom) : 0;
+        const heroExit = isDesktop && heroRect ? smootherstep(vpH * 0.55, vpH * 0.08, heroRect.bottom) : 0;
         target.morph = 0;
         target.exit = heroExit;
         target.beltPos = 0;
@@ -280,7 +250,7 @@ export default function MobiusStage() {
       const p = poseRef.current;
       const opacity = clamp01((1 - p.morph * 0.78) * (1 - p.exit)) * ringIntro.k;
       hazeRef.current.style.opacity = opacity.toFixed(3);
-      hazeRef.current.style.transform = `translate3d(0, ${(p.centerY - window.innerHeight * 0.5).toFixed(1)}px, 0)`;
+      hazeRef.current.style.transform = `translate3d(0, ${(p.centerY - hazeRef.current.offsetHeight * 0.5).toFixed(1)}px, 0)`;
     };
 
     // Opening frames move only the ring. Leave project layout to scroll and resize.
@@ -311,8 +281,7 @@ export default function MobiusStage() {
       cur.camTiltZ += (target.camTiltZ - cur.camTiltZ) * k;
       cur.cameraDistance += (target.cameraDistance - cur.cameraDistance) * k;
       cur.centerX += (target.centerX - cur.centerX) * k;
-      // a band under cards that the finger moves must not trail behind them
-      cur.centerY += (target.centerY - cur.centerY) * (target.isDesktop ? k : mix(k, 1, target.morph));
+      cur.centerY += (target.centerY - cur.centerY) * k;
       cur.pxScale += (target.pxScale - cur.pxScale) * k;
       cur.filamentS += (target.filamentS - cur.filamentS) * k;
       cur.cardWidthPx = target.cardWidthPx;
@@ -350,6 +319,9 @@ export default function MobiusStage() {
       raf = requestAnimationFrame(step);
     };
 
+    const onScroll = () => {
+      if (target.isDesktop) kick();
+    };
     const kick = () => {
       measureTarget();
       if (reduce || !target.isDesktop) {
@@ -378,7 +350,7 @@ export default function MobiusStage() {
 
     const ro = new ResizeObserver(kick);
     ro.observe(document.documentElement);
-    window.addEventListener("scroll", kick, { passive: true });
+    window.addEventListener("scroll", onScroll, { passive: true });
     window.addEventListener("resize", kick, { passive: true });
 
     return () => {
@@ -386,28 +358,28 @@ export default function MobiusStage() {
       ringIntro.redraw = null;
       ringIntro.sync = null;
       ro.disconnect();
-      window.removeEventListener("scroll", kick);
+      window.removeEventListener("scroll", onScroll);
       window.removeEventListener("resize", kick);
     };
   }, []);
 
   return (
-    <div ref={layerRef} aria-hidden="true" data-ring-layer className="pointer-events-none fixed inset-0 z-[1] overflow-hidden">
+    <div ref={layerRef} aria-hidden="true" data-ring-layer className="pointer-events-none fixed inset-0 z-[1] overflow-hidden max-md:absolute max-md:bottom-auto max-md:h-svh max-sm:h-[440px]">
       <div
         ref={hazeRef}
-        className="hero-haze pointer-events-none absolute inset-0 will-change-transform"
+        className="hero-haze pointer-events-none absolute inset-0 max-sm:inset-y-auto max-sm:h-[844px] will-change-transform"
       />
       <div ref={ribbonRef} className="relative z-10 h-full w-full">
         <HeroRibbon poseRef={poseRef} wakeRef={wakeRibbonRef} className="h-full w-full" />
       </div>
       <div
         ref={topFadeRef}
-        className="pointer-events-none fixed inset-x-0 top-0 z-20 h-[86px] opacity-0 will-change-[opacity]"
+        className="pointer-events-none absolute inset-x-0 top-0 z-20 h-[86px] opacity-0 will-change-[opacity]"
         style={{ background: "linear-gradient(to bottom, #f7f1e6 68px, rgb(247 241 230 / 0) 86px)" }}
       />
       <div
         ref={botFadeRef}
-        className="pointer-events-none fixed inset-x-0 top-0 bottom-0 z-20 opacity-0 will-change-[transform,opacity]"
+        className="pointer-events-none absolute inset-0 z-20 opacity-0 will-change-[transform,opacity]"
       />
     </div>
   );

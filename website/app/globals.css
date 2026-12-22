@@ -85,10 +85,6 @@
   dialog::backdrop { overflow: hidden; overscroll-behavior: contain; }
 }
 
-@media (max-width: 767px) and (pointer: coarse) and (prefers-reduced-motion: no-preference) {
-  html:has([data-belt-row]) { scroll-snap-type: y proximity; }
-}
-
 /* Lenis */
 html.lenis, html.lenis body { height: auto; }
 .lenis.lenis-smooth { scroll-behavior: auto !important; }
@@ -169,6 +165,13 @@ html.lenis, html.lenis body { height: auto; }
 .bird-away .home-ring { opacity: 1; }
 .bird-away .home-mark { opacity: 0; }
 .bird-home [data-home-mark] .shine > i { animation: shine 900ms cubic-bezier(0.4, 0, 0.2, 1) 120ms both; }
+
+/* the line of scroll depth on phones, moved by the browser itself; not shown where it cannot do that */
+.scroll-line { display: none; }
+@supports (animation-timeline: scroll()) {
+  @keyframes scroll-line { from { transform: scaleX(0) } to { transform: scaleX(1) } }
+  .scroll-line { display: block; animation: scroll-line linear both; animation-timeline: scroll(root); }
+}
 
 /* why falcro: the logo pieces assemble and gleam with scroll (GSAP ScrollTrigger handles browsers without view-timeline) */
 @supports ((animation-timeline: view()) and (animation-range: entry)) {

@@ -7,11 +7,12 @@ import { useGSAP } from "@gsap/react";
 
 gsap.registerPlugin(useGSAP, ScrollTrigger);
 
-// The facts strip under the hero. It fades as soon as the page moves, before the gold of the ring passes behind it.
+// The facts strip under the hero. On wide screens it fades as soon as the page moves, before the gold of the ring
+// passes behind it. On a phone the ring scrolls away with the hero, so the strip stays.
 export default function Facts({ facts }: { facts: string[] }) {
   const ref = useRef<HTMLUListElement>(null);
   useGSAP(() => {
-    gsap.matchMedia().add("(prefers-reduced-motion: no-preference)", () => {
+    gsap.matchMedia().add("(min-width: 768px) and (prefers-reduced-motion: no-preference)", () => {
       const start = () => {
         const y = window.scrollY + ref.current!.getBoundingClientRect().bottom;
         return Math.max(0, y - window.innerHeight * 0.97); // on a tall screen the strip is well up the page from the start

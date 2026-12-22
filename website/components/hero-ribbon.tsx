@@ -877,7 +877,7 @@ export default function HeroRibbon({
       // The phone hero fades to opaque cream below the arch. Skip shading the covered pixels.
       const cropHero = w < 640 && m === 0 && ringIntro.k >= 1;
       if (cropHero) {
-        const height = Math.min(canvas.height, Math.ceil(Math.max(110, pose.centerY + 238) * dpr));
+        const height = Math.min(canvas.height, Math.ceil((pose.centerY + 125) * dpr));
         gl.enable(gl.SCISSOR_TEST);
         gl.scissor(0, canvas.height - height, canvas.width, height);
       }
@@ -1255,8 +1255,7 @@ export default function HeroRibbon({
       }
       draw(progress);
       const poseActive = poseRef ? poseRef.current.active : true;
-      const pinned = poseRef && !poseRef.current.isDesktop && poseRef.current.morph === 1;
-      if (visible && poseActive && !pinned) {
+      if (visible && poseActive) {
         raf = requestAnimationFrame(tick);
       } else {
         raf = 0;
@@ -1294,8 +1293,9 @@ export default function HeroRibbon({
       };
     }
 
+    let resting = 0;
     const wake = () => {
-      if (!visible) return;
+      if (!visible || resting) return;
       if (raf) return;
       last = 0;
       raf = requestAnimationFrame(tick);
@@ -1304,6 +1304,20 @@ export default function HeroRibbon({
     redrawRef.current = () => {
       if (!raf && visible) wake();
     };
+
+    // On a phone the ring holds still while the page moves under the finger, and goes on from there when it stops. The
+    // picture itself is carried by the browser, so all of the frame is left for the scroll.
+    const rest = () => {
+      if (w >= 768 || ringIntro.k < 1) return;
+      cancelAnimationFrame(raf);
+      raf = 0;
+      window.clearTimeout(resting);
+      resting = window.setTimeout(() => {
+        resting = 0;
+        wake();
+      }, 160);
+    };
+    window.addEventListener("scroll", rest, { passive: true });
 
     const ro = new ResizeObserver(size);
     ro.observe(canvas);
@@ -1397,6 +1411,8 @@ export default function HeroRibbon({
 
     return () => {
       cancelAnimationFrame(raf);
+      window.clearTimeout(resting);
+      window.removeEventListener("scroll", rest);
       redrawRef.current = null;
       if (wakeRef) wakeRef.current = null;
       ro.disconnect();

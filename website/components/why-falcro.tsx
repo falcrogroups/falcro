@@ -87,7 +87,7 @@ export default function WhyFalcro() {
               alt="The Falcro mark: a bronze bird flying through a ring"
               width={510}
               height={440}
-              className="mx-auto block h-auto w-full drop-shadow-[0_18px_28px_rgb(60_40_10/0.14)]"
+              className="mx-auto block h-auto w-full md:drop-shadow-[0_18px_28px_rgb(60_40_10/0.14)]"
             />
             <div data-parts aria-hidden="true" className="invisible absolute inset-0 [&_img]:absolute [&_img]:inset-0 [&_img]:size-full">
               <img data-part="ring" src="/intro/arcs.webp" alt="" loading="lazy" style={{ transformOrigin: "54.8% 58.6%" }} />
@@ -95,7 +95,7 @@ export default function WhyFalcro() {
               <img data-part="wing" src="/intro/bird.webp" alt="" loading="lazy" style={{ clipPath: CUT.wing, transformOrigin: "60% 66%" }} />
               <img data-part="head" src="/intro/bird.webp" alt="" loading="lazy" style={{ clipPath: CUT.head, transformOrigin: "70% 56%" }} />
             </div>
-            <span aria-hidden="true" className="shine absolute inset-0">
+            <span aria-hidden="true" className="shine absolute inset-0 max-md:hidden">
               <i />
             </span>
           </motion.div>
