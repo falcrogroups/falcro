@@ -139,7 +139,7 @@ export default function Home() {
           </Container>
         </section>
 
-        {/* WHY FALCRO: the name and the mark say it first */}
+        {/* WHY FALCRO: the mark, what a customer can count on, and who is behind it */}
         <section id="why" aria-labelledby="why-h" className="py-20 sm:py-28">
           <Container>
             <WhyFalcro />

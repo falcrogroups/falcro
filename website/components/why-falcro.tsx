@@ -5,6 +5,7 @@ import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { useGSAP } from "@gsap/react";
 import { motion, useMotionValue, useSpring } from "motion/react";
+import { promises, team } from "@/lib/content";
 import { useStill } from "@/lib/use-still";
 
 gsap.registerPlugin(useGSAP, ScrollTrigger);
@@ -17,9 +18,14 @@ const CUT = {
   head: "polygon(70% 40%, 100% 40%, 100% 80%, 61.6% 80%, 70.4% 59.5%, 71% 52%)",
 };
 
+// The logo's own ring around a person's initials. The picture is 510 × 440 with the ring off its centre
+// (RING_AT in lib/intro.ts), so it is scaled and moved until the ring fills this 64px box.
+const RING = { backgroundImage: "url(/intro/ring-small.webp)", backgroundSize: "97.5px 84.1px", backgroundPosition: "-21.5px -17.3px" };
+
 /*
   Why Falcro: the mark puts itself together with scroll (CSS view-timeline where supported, GSAP ScrollTrigger fallback),
-  then turns a little after the pointer. Beside it, what the name stands for.
+  then turns a little after the pointer. Beside it, what a customer can count on, and below, the people
+  behind it.
 */
 export default function WhyFalcro() {
   const still = useStill();
@@ -67,49 +73,72 @@ export default function WhyFalcro() {
   };
 
   return (
-    <div className="grid items-center gap-x-16 gap-y-10 lg:grid-cols-12">
-      <div className="lg:col-span-5">
-        <div
-          ref={markWrap}
-          data-why-mark
-          onPointerMove={onMove}
-          onPointerLeave={reset}
-          className="relative mx-auto w-[min(62vw,19rem)] [perspective:900px] lg:w-full lg:max-w-[26rem]"
-        >
+    <>
+      <div className="grid items-center gap-x-16 gap-y-10 lg:grid-cols-12">
+        <div className="lg:col-span-5">
           <div
-            aria-hidden="true"
-            className="pointer-events-none absolute inset-6 -z-10 rounded-full bg-[radial-gradient(closest-side,rgb(216_167_92/0.22),transparent_72%)]"
-          />
-          <motion.div style={still ? undefined : { rotateX: srx, rotateY: sry }} className="relative will-change-transform">
-            <img
-              data-whole
-              src="/falcro-mark.png"
-              alt="The Falcro mark: a bronze bird flying through a ring"
-              width={510}
-              height={440}
-              className="mx-auto block h-auto w-full md:drop-shadow-[0_18px_28px_rgb(60_40_10/0.14)]"
+            ref={markWrap}
+            data-why-mark
+            onPointerMove={onMove}
+            onPointerLeave={reset}
+            className="relative mx-auto w-[min(62vw,19rem)] [perspective:900px] lg:w-full lg:max-w-[26rem]"
+          >
+            <div
+              aria-hidden="true"
+              className="pointer-events-none absolute inset-6 -z-10 rounded-full bg-[radial-gradient(closest-side,rgb(216_167_92/0.22),transparent_72%)]"
             />
-            <div data-parts aria-hidden="true" className="invisible absolute inset-0 [&_img]:absolute [&_img]:inset-0 [&_img]:size-full">
-              <img data-part="ring" src="/intro/arcs.webp" alt="" loading="lazy" style={{ transformOrigin: "54.8% 58.6%" }} />
-              <img data-part="tail" src="/intro/bird.webp" alt="" loading="lazy" style={{ clipPath: CUT.tail, transformOrigin: "52% 61%" }} />
-              <img data-part="wing" src="/intro/bird.webp" alt="" loading="lazy" style={{ clipPath: CUT.wing, transformOrigin: "60% 66%" }} />
-              <img data-part="head" src="/intro/bird.webp" alt="" loading="lazy" style={{ clipPath: CUT.head, transformOrigin: "70% 56%" }} />
-            </div>
-            <span aria-hidden="true" className="shine absolute inset-0 max-md:hidden">
-              <i />
-            </span>
-          </motion.div>
+            <motion.div style={still ? undefined : { rotateX: srx, rotateY: sry }} className="relative will-change-transform">
+              <img
+                data-whole
+                src="/falcro-mark.png"
+                alt="The Falcro mark: a bronze bird flying through a ring"
+                width={510}
+                height={440}
+                className="mx-auto block h-auto w-full md:drop-shadow-[0_18px_28px_rgb(60_40_10/0.14)]"
+              />
+              <div data-parts aria-hidden="true" className="invisible absolute inset-0 [&_img]:absolute [&_img]:inset-0 [&_img]:size-full">
+                <img data-part="ring" src="/intro/arcs.webp" alt="" loading="lazy" style={{ transformOrigin: "54.8% 58.6%" }} />
+                <img data-part="tail" src="/intro/bird.webp" alt="" loading="lazy" style={{ clipPath: CUT.tail, transformOrigin: "52% 61%" }} />
+                <img data-part="wing" src="/intro/bird.webp" alt="" loading="lazy" style={{ clipPath: CUT.wing, transformOrigin: "60% 66%" }} />
+                <img data-part="head" src="/intro/bird.webp" alt="" loading="lazy" style={{ clipPath: CUT.head, transformOrigin: "70% 56%" }} />
+              </div>
+              <span aria-hidden="true" className="shine absolute inset-0 max-md:hidden">
+                <i />
+              </span>
+            </motion.div>
+          </div>
+        </div>
+
+        <div className="lg:col-span-7">
+          <h2 id="why-h" className="text-[clamp(2rem,4vw,3.25rem)] leading-[1.06] tracking-[-0.03em] text-ink">
+            What you can count on
+          </h2>
+          <ul className="mt-8 grid gap-x-10 border-b border-line-strong sm:mt-10 md:grid-cols-2">
+            {promises.map((p) => (
+              <li key={p.title} className="border-t border-line-strong py-5 sm:py-7">
+                <h3 className="text-[1.25rem] leading-snug text-ink">{p.title}</h3>
+                <p className="mt-2 text-[1.05rem] text-ink-soft">{p.body}</p>
+              </li>
+            ))}
+          </ul>
         </div>
       </div>
 
-      <div className="lg:col-span-7">
-        <h2 id="why-h" className="text-[clamp(1.9rem,3.5vw,2.85rem)] leading-[1.08] tracking-[-0.03em] text-ink">
-          <span className="sm:block">Fast like the falcon.</span> <span className="sm:block">Knowledgeable like the crow.</span>
-        </h2>
-        <p className="mt-4 max-w-[46ch] text-[1.08rem] text-ink-soft">
-          Our name is Fal and Cro, and it is the standard we hold ourselves to.
-        </p>
-      </div>
-    </div>
+      <h3 className="mt-14 text-[1.5rem] leading-tight text-ink sm:mt-20 sm:text-[1.75rem]">The people behind Falcro</h3>
+      <ul className="mt-7 grid gap-x-8 gap-y-6 sm:grid-cols-2 lg:grid-cols-4">
+        {team.map((m) => (
+          <li key={m.name} className="flex items-center gap-4">
+            <span aria-hidden="true" style={RING} className="grid size-16 shrink-0 place-items-center bg-no-repeat font-display text-[0.95rem] font-bold text-champagne-ink">
+              {m.initials}
+            </span>
+            <div className="min-w-0">
+              <p className="font-display text-[1.08rem] leading-snug font-bold text-ink">{m.name}</p>
+              <p className="mt-0.5 text-[0.95rem] leading-snug text-ink-soft">{m.role}</p>
+            </div>
+          </li>
+        ))}
+      </ul>
+      <p className="mt-10 text-[0.95rem] text-slate">Fal for falcon, fast. Cro for crow, knowledgeable.</p>
+    </>
   );
 }

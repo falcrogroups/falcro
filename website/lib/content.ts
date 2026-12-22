@@ -32,9 +32,6 @@ export const company = {
   // MSME registration under the Government of India's Udyam portal.
   udyam: "UDYAM-TN-24-0204175",
   founded: 2026,
-  // CLIENT: the two co-founders, e.g. { name: "…", role: "Co-founder, design and build", linkedin: "https://…" }.
-  // Empty hides the founders row on the page.
-  founders: [] as { name: string; role: string; linkedin?: string }[],
   // CLIENT: a form service URL (Formspree, Getform, your own API). When set, the quote form posts there and shows
   // its sent line; while empty the form opens the visitor's mail app addressed to the email above.
   formEndpoint: "",
@@ -292,6 +289,22 @@ export const growth: { stage: string; body: string; example: string; picture: { 
     picture: { label: "Butter, 2 kg left", value: "Time to reorder" },
     services: ["apps", "ai"],
   },
+];
+
+// Why Falcro: only what ../docs/services.md already says.
+export const promises = [
+  { title: "You know the cost first.", body: "Scope, timeline and cost in writing, before any work begins." },
+  { title: "You see it before we build it.", body: "We show you the look and layout first, while changes are still easy." },
+  { title: "You stay in control.", body: "Change the prices, photos and offers on your website yourself, with no tech skills needed." },
+  { title: "It fits how you work.", body: "Built around your business, not a ready‑made tool you have to adjust to." },
+];
+
+// Names and roles as printed on the team's business cards.
+export const team = [
+  { name: "Sivabalan M", initials: "SM", role: "Co-founder & CEO" },
+  { name: "Abishek Priyan M", initials: "AP", role: "Co-founder & CTO" },
+  { name: "P. M. Periyaraja", initials: "PP", role: "Executive Director & COO" },
+  { name: "Purusothaman K", initials: "PK", role: "Director & CIO" },
 ];
 
 // CLIENT: who owns the code and domain is left out until the team confirms the answer.
