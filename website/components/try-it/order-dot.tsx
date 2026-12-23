@@ -82,12 +82,12 @@ export default function OrderDot({ within, from, rail, to, onLanded }: { within:
   }, [within, from, rail, to]);
 
   return (
-    <svg ref={svg} aria-hidden="true" data-order className="pointer-events-none absolute inset-0 z-10 size-full overflow-visible" style={{ opacity: 0 }}>
-      <path fill="none" stroke="#e8bc76" strokeOpacity="0.38" strokeWidth="13" strokeLinecap="round" />
-      <path fill="none" stroke="#e8bc76" strokeWidth="4.5" strokeLinecap="round" />
+    <svg ref={svg} aria-hidden="true" data-order className="pointer-events-none absolute inset-0 z-20 size-full overflow-visible" style={{ opacity: 0 }}>
+      <path fill="none" stroke="#e8bc76" strokeOpacity="0.44" strokeWidth="12" strokeLinecap="round" />
+      <path fill="none" stroke="#e8bc76" strokeWidth="3.5" strokeLinecap="round" />
       <g>
-        <circle r="15" fill="#e8bc76" fillOpacity="0.35" />
-        <circle r="8" fill="var(--color-champagne)" stroke="var(--color-raised)" strokeWidth="2.5" />
+        <circle r="15" fill="#e8bc76" fillOpacity="0.34" />
+        <circle r="7.5" fill="#c68b40" stroke="#f7f1e6" strokeWidth="2.2" />
       </g>
     </svg>
   );

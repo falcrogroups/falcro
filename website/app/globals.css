@@ -291,3 +291,72 @@ html.lenis, html.lenis body { height: auto; }
 
 /* the gold words in the headline: solid gold, 3.65:1 at heading size */
 .gold-words { color: var(--color-gold-text); }
+
+/* scoped architectural utilities for the Live Example (#try) section only */
+.try-obsidian-surface {
+  background-color: #16181b;
+  background-image: linear-gradient(155deg, #1d2024 0%, #16181b 55%, #121417 100%);
+}
+
+.try-map-grid {
+  background-color: #f4ecde;
+  background-image:
+    linear-gradient(to right, rgb(138 95 36 / 0.11) 1px, transparent 1px),
+    linear-gradient(to bottom, rgb(138 95 36 / 0.11) 1px, transparent 1px),
+    linear-gradient(to right, rgb(138 95 36 / 0.05) 1px, transparent 1px),
+    linear-gradient(to bottom, rgb(138 95 36 / 0.05) 1px, transparent 1px);
+  background-size: 48px 48px, 48px 48px, 16px 16px, 16px 16px;
+  background-position: -1px -1px;
+}
+
+.try-foil-sheen {
+  position: relative;
+  overflow: hidden;
+}
+.try-foil-sheen::after {
+  content: "";
+  position: absolute;
+  inset: -20%;
+  pointer-events: none;
+  opacity: 0;
+  transform: translate3d(-45%, 0, 0) rotate(18deg);
+  background: linear-gradient(
+    90deg,
+    transparent 30%,
+    rgb(232 188 118 / 0.12) 48%,
+    rgb(255 244 214 / 0.2) 50%,
+    rgb(232 188 118 / 0.08) 52%,
+    transparent 70%
+  );
+  transition: transform 680ms var(--ease-out-expo), opacity 320ms var(--ease-out-quart);
+}
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  .try-foil-sheen:hover::after {
+    opacity: 1;
+    transform: translate3d(45%, 0, 0) rotate(18deg);
+  }
+}
+
+.try-cta-bevel {
+  box-shadow:
+    inset 0 1px 0 rgb(255 244 214 / 0.36),
+    inset 0 -1px 0 rgb(94 60 18 / 0.22),
+    0 1px 2px rgb(22 24 27 / 0.14),
+    0 10px 20px -14px rgb(94 60 18 / 0.55);
+}
+.try-cta-bevel:hover {
+  box-shadow:
+    inset 0 1px 0 rgb(255 244 214 / 0.44),
+    inset 0 -1px 0 rgb(94 60 18 / 0.28),
+    0 2px 4px rgb(22 24 27 / 0.16),
+    0 14px 24px -14px rgb(94 60 18 / 0.62);
+}
+
+.try-ghost-rail {
+  stroke: #d6c6a8;
+  stroke-opacity: 0.48;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .try-foil-sheen::after { display: none; }
+}

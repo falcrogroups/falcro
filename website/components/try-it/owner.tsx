@@ -2,7 +2,7 @@
 
 import { AnimatePresence, motion } from "motion/react";
 import { Sparkles } from "lucide-react";
-import type { Business, Row } from "@/lib/demo";
+import { initials, type Business, type Row } from "@/lib/demo";
 import { useStill } from "@/lib/use-still";
 import { cn } from "@/lib/utils";
 import Spotlight from "../spotlight";
@@ -10,8 +10,9 @@ import { SampleNote, StageHead } from "./stage-head";
 import { EASE, PILL } from "@/lib/motion";
 
 /*
-  Stage 3 ("Scale operations"): the owner's list, live counter, and prepared example answers.
-  #try-owner marks the card for scroll/visibility; #try-owner-list marks the list; #try-order-to marks the heading where the order dot lands.
+  Stage 3 ("Scale operations"): Luminous warm-ivory executive console paired with a single crisp obsidian top bar
+  so it reads cleanly as the owner's operational screen without overwhelming the cream page or muddying the bronze palette.
+  Fixed 4-row ledger prevents layout shift when an order arrives.
 */
 export default function Owner({
   b,
@@ -34,178 +35,230 @@ export default function Owner({
   const activeAnswer = b.questions[question]?.a ?? "";
 
   return (
-    <article id="try-owner" className="flex min-w-0 flex-col border-t border-line-strong pt-6">
-      <StageHead n={3} name="Scale operations">{b.words.owner}</StageHead>
+    <article id="try-owner" className="flex min-w-0 flex-col">
+      <StageHead n={3} name="Scale operations" tag="Software · AI">
+        {b.words.owner}
+      </StageHead>
 
-      <figure className="mt-5 flex min-w-0 flex-1 flex-col justify-between">
-        <SampleNote>The owner&apos;s own screen. The names and numbers are invented.</SampleNote>
-        <Spotlight className="flex min-w-0 flex-1 flex-col gap-3.5 rounded-card border border-line-strong bg-raised p-4 shadow-soft sm:p-5">
-          {/* Business header & live counter */}
-          <div className="relative z-10 min-w-0 space-y-2">
-            <p className="font-display text-[14px] font-bold [overflow-wrap:anywhere] text-ink-soft">{name}</p>
-            <div
-              className={cn(
-                "relative flex items-center justify-between gap-3 overflow-hidden rounded-inner px-3.5 py-2.5 transition duration-300",
-                arrived ? "bg-champagne-wash ring-1 ring-champagne" : "bg-surface/75",
-              )}
-            >
-              {arrived && !reduce ? (
-                <motion.span
-                  aria-hidden="true"
-                  initial={{ opacity: 0.9 }}
-                  animate={{ opacity: 0 }}
-                  transition={{ duration: 1.05, ease: EASE }}
-                  className="pointer-events-none absolute inset-0 bg-champagne/30 ring-1 ring-inset ring-champagne"
-                />
-              ) : null}
-              <span className="relative text-[13.5px] text-ink-soft">{b.counter.label}</span>
-              <span className="relative inline-flex min-w-[2.5ch] justify-end overflow-hidden py-0.5">
-                <AnimatePresence mode="wait" initial={false}>
-                  <motion.span
-                    key={`${b.id}-${count}`}
-                    initial={reduce || !arrived ? false : { opacity: 0, y: -8 }}
-                    animate={{ opacity: 1, y: 0 }}
-                    exit={reduce ? { opacity: 0 } : { opacity: 0, y: 8 }}
-                    transition={reduce ? { duration: 0 } : { duration: 0.18, ease: EASE }}
-                    className="inline-block font-display text-[1.25rem] leading-none font-bold text-ink tabular"
-                  >
-                    {count}
-                  </motion.span>
-                </AnimatePresence>
-              </span>
-            </div>
+      <figure className="mt-4 flex min-w-0 flex-1 flex-col justify-between">
+        <SampleNote tone="editorial">
+          The owner&apos;s own screen. The names and numbers are invented.
+        </SampleNote>
+        <Spotlight className="flex min-w-0 flex-1 flex-col overflow-hidden rounded-[10px] border border-line-strong bg-raised shadow-[0_1px_2px_rgb(22_24_27/0.04),0_22px_44px_-24px_rgb(60_40_10/0.22)]">
+          {/* Sleek single obsidian header strip — visually separates Owner Console from Customer Storefront */}
+          <div className="relative z-10 flex min-h-[46px] min-w-0 items-center justify-between gap-3 border-b border-ink bg-ink px-4 py-2.5 text-[#f7f1e6]">
+            <p className="min-w-0 truncate font-display text-[13.5px] font-semibold tracking-[0.015em] text-[#f7f1e6]">
+              {name}
+            </p>
+            <span className="inline-flex shrink-0 items-center gap-1.5 font-mono text-[0.64rem] tracking-[0.12em] text-[#e8bc76] uppercase">
+              <span aria-hidden="true" className="size-1.5 rounded-full bg-[#e8bc76]" />
+              Owner console
+            </span>
           </div>
 
-          {/* Orders / appointments list (fixed 4-row space so nothing below jumps) */}
-          <div className="relative z-10 min-w-0">
-            <h4 id="try-order-to" className="font-display text-[15.5px] font-bold text-ink">
-              {b.ownerTitle}
-            </h4>
+          <div className="relative z-10 flex min-w-0 flex-1 flex-col gap-4 p-4 sm:p-5">
+            {/* Dual live metric tiles (100% real state, zero invented metrics) */}
+            <div className="grid grid-cols-[1.4fr_0.6fr] gap-2.5">
+              <div
+                className={cn(
+                  "relative flex items-center justify-between gap-3 overflow-hidden rounded-[6px] border px-3.5 py-3 transition-[background-color,border-color] duration-300",
+                  arrived
+                    ? "border-champagne bg-champagne-wash"
+                    : "border-line bg-surface/65",
+                )}
+              >
+                {arrived && !reduce ? (
+                  <motion.span
+                    aria-hidden="true"
+                    initial={{ opacity: 0.9 }}
+                    animate={{ opacity: 0 }}
+                    transition={{ duration: 1.05, ease: EASE }}
+                    className="pointer-events-none absolute inset-0 bg-champagne/25 ring-1 ring-inset ring-champagne"
+                  />
+                ) : null}
+                <span className="relative text-[13px] leading-snug text-ink-soft">{b.counter.label}</span>
+                <span className="relative inline-flex min-w-[2.2ch] justify-end overflow-hidden py-0.5">
+                  <AnimatePresence mode="wait" initial={false}>
+                    <motion.span
+                      key={`${b.id}-${count}`}
+                      initial={reduce || !arrived ? false : { opacity: 0, y: -8 }}
+                      animate={{ opacity: 1, y: 0 }}
+                      exit={reduce ? { opacity: 0 } : { opacity: 0, y: 8 }}
+                      transition={reduce ? { duration: 0 } : { duration: 0.18, ease: EASE }}
+                      className="inline-block font-display text-[1.45rem] leading-none font-bold text-ink tabular"
+                    >
+                      {count}
+                    </motion.span>
+                  </AnimatePresence>
+                </span>
+              </div>
 
-            <ul
-              id="try-owner-list"
-              className="mt-2 grid min-h-[236px] grid-rows-4 divide-y divide-line overflow-hidden border-y border-line"
-            >
-              {rows.map((r) => {
-                const isNew = r.who === "You" && r.state === "New";
-                return (
-                  <motion.li
-                    key={`${b.id}-${r.who}-${r.state === "New" ? "new" : "base"}`}
-                    layout={reduce ? false : "position"}
-                    initial={isNew && !reduce ? { opacity: 0, y: -6 } : false}
-                    animate={{ opacity: 1, y: 0 }}
-                    transition={
-                      reduce
-                        ? { duration: 0 }
-                        : isNew
-                          ? { duration: 0.3, ease: EASE }
-                          : { duration: 0.32, ease: EASE }
-                    }
-                    className={cn(
-                      "relative flex min-h-[54px] min-w-0 items-center justify-between gap-3 overflow-hidden px-3.5 py-2.5",
-                      isNew ? "z-10 bg-champagne-wash" : "z-0 bg-raised",
-                    )}
-                  >
-                    {isNew && !reduce ? (
-                      <motion.span
-                        aria-hidden="true"
-                        initial={{ opacity: 1 }}
-                        animate={{ opacity: 0 }}
-                        transition={{ duration: 1.05, ease: EASE }}
-                        className="pointer-events-none absolute inset-0 bg-champagne/35 ring-1 ring-inset ring-champagne"
-                      />
-                    ) : null}
-                    <span className="relative min-w-0 flex-1 text-[14px] leading-snug text-ink">
-                      <span className="font-medium">{r.who}</span>{" "}
-                      <span className="text-ink-soft">· {r.what}</span>
-                    </span>
-                    <span
+              <div className="flex flex-col justify-center rounded-[6px] border border-line bg-surface/45 px-3 py-2.5">
+                <span className="font-mono text-[0.62rem] tracking-[0.1em] text-slate uppercase">
+                  Active
+                </span>
+                <span className="mt-0.5 font-display text-[1.25rem] leading-none font-bold text-ink tabular">
+                  {rows.length}
+                </span>
+              </div>
+            </div>
+
+            {/* Orders / appointments ledger (fixed 4-row space so nothing jumps) */}
+            <div className="min-w-0">
+              <div className="mb-2 flex items-center justify-between gap-3">
+                <h4 id="try-order-to" className="font-display text-[15.5px] font-bold tracking-[-0.01em] text-ink">
+                  {b.ownerTitle}
+                </h4>
+                <span className="font-mono text-[0.64rem] tracking-[0.12em] text-slate uppercase">
+                  Live queue
+                </span>
+              </div>
+
+              <ul
+                id="try-owner-list"
+                className="grid min-h-[244px] grid-rows-4 divide-y divide-line overflow-hidden rounded-[6px] border border-line-strong bg-raised"
+              >
+                {rows.map((r) => {
+                  const isNew = r.who === "You" && r.state === "New";
+                  const badge = initials(r.who) || r.who[0] || "C";
+                  return (
+                    <motion.li
+                      key={`${b.id}-${r.who}-${r.state === "New" ? "new" : "base"}`}
+                      layout={reduce ? false : "position"}
+                      initial={isNew && !reduce ? { opacity: 0, y: -6 } : false}
+                      animate={{ opacity: 1, y: 0 }}
+                      transition={
+                        reduce
+                          ? { duration: 0 }
+                          : isNew
+                            ? { duration: 0.3, ease: EASE }
+                            : { duration: 0.32, ease: EASE }
+                      }
                       className={cn(
-                        "relative shrink-0 rounded-full px-2.5 py-0.5 text-[13px]",
-                        isNew
-                          ? "bg-champagne font-medium text-ink"
-                          : "border border-line-strong bg-bg text-ink-soft",
+                        "relative flex min-h-[58px] min-w-0 items-center justify-between gap-3 overflow-hidden px-3.5 py-2.5",
+                        isNew ? "z-10 bg-champagne-wash/80" : "z-0 bg-raised",
                       )}
                     >
-                      {r.state}
-                    </span>
-                  </motion.li>
-                );
-              })}
+                      {isNew && !reduce ? (
+                        <motion.span
+                          aria-hidden="true"
+                          initial={{ opacity: 1 }}
+                          animate={{ opacity: 0 }}
+                          transition={{ duration: 1.05, ease: EASE }}
+                          className="pointer-events-none absolute inset-0 bg-champagne/28 ring-1 ring-inset ring-champagne"
+                        />
+                      ) : null}
+                      <span className="relative flex min-w-0 flex-1 items-center gap-2.5">
+                        <span
+                          aria-hidden="true"
+                          className={cn(
+                            "grid size-7 shrink-0 place-items-center rounded-full border font-mono text-[0.65rem] font-semibold",
+                            isNew
+                              ? "border-champagne bg-champagne text-ink"
+                              : "border-line-strong bg-surface text-ink",
+                          )}
+                        >
+                          {badge}
+                        </span>
+                        <span className="min-w-0 flex-1 text-[13.5px] leading-snug">
+                          <span className="block truncate font-semibold text-ink">{r.who}</span>
+                          <span className="block truncate text-[12.5px] text-ink-soft">{r.what}</span>
+                        </span>
+                      </span>
+                      <span
+                        className={cn(
+                          "relative shrink-0 rounded-[4px] px-2 py-0.5 font-mono text-[0.68rem] tracking-[0.04em]",
+                          isNew
+                            ? "bg-champagne font-semibold text-ink"
+                            : "border border-line-strong bg-surface/75 text-ink-soft",
+                        )}
+                      >
+                        {r.state}
+                      </span>
+                    </motion.li>
+                  );
+                })}
 
-              {!arrived ? (
-                <li
-                  key={`${b.id}-waiting`}
-                  className="flex min-h-[54px] min-w-0 items-center justify-center bg-surface/55 px-3.5 py-2.5 text-center text-[13.5px] leading-snug text-ink-soft"
-                >
-                  {b.words.waiting}
-                </li>
-              ) : null}
-            </ul>
-          </div>
-
-          {/* Prepared assistant answers (no network calls, no free-text input) */}
-          <div className="relative z-10 min-w-0 border-t border-line pt-3.5">
-            <div className="flex items-center gap-2">
-              <span
-                aria-hidden="true"
-                className="grid size-6 shrink-0 place-items-center rounded-full bg-champagne-wash text-champagne-ink"
-              >
-                <Sparkles className="size-3.5" strokeWidth={2} />
-              </span>
-              <span className="text-[14px] font-medium text-ink">
-                Example answers
-              </span>
-            </div>
-            <p className="mt-1.5 text-[13.5px] leading-snug text-ink-soft">
-              Your assistant answers customers for you. Tap a question.
-            </p>
-
-            <div className="mt-2.5 flex flex-wrap gap-2">
-              {b.questions.map((q, i) => {
-                const active = i === question;
-                return (
-                  <button
-                    key={q.q}
-                    type="button"
-                    aria-pressed={active}
-                    onClick={() => onAsk(i)}
-                    className={cn(
-                      "relative min-h-11 cursor-pointer rounded-full border px-3.5 py-2 text-left text-[13.5px] leading-snug transition focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink",
-                      active
-                        ? "border-champagne font-medium text-ink"
-                        : "border-line-strong bg-raised text-ink hover:border-champagne/70 hover:bg-champagne-wash/40",
-                    )}
+                {!arrived ? (
+                  <li
+                    key={`${b.id}-waiting`}
+                    className="flex min-h-[58px] min-w-0 items-center justify-center gap-2.5 bg-bg/70 px-3.5 py-2.5 text-center text-[13px] leading-snug text-slate"
                   >
-                    {active && !reduce ? (
-                      <motion.span
-                        layoutId={`owner-q-${b.id}`}
-                        aria-hidden="true"
-                        transition={PILL}
-                        className="absolute inset-0 rounded-full bg-champagne-wash"
-                      />
-                    ) : active ? (
-                      <span aria-hidden="true" className="absolute inset-0 rounded-full bg-champagne-wash" />
-                    ) : null}
-                    <span className="relative z-10">{q.q}</span>
-                  </button>
-                );
-              })}
+                    <span aria-hidden="true" className="size-1.5 shrink-0 rounded-full bg-champagne" />
+                    <span>{b.words.waiting}</span>
+                  </li>
+                ) : null}
+              </ul>
             </div>
 
-            <div aria-live="polite" className="mt-2.5 overflow-hidden">
-              <AnimatePresence mode="wait" initial={false}>
-                <motion.div
-                  key={`${b.id}-${question}`}
-                  initial={reduce ? false : { opacity: 0.3, y: 4 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  exit={reduce ? { opacity: 0 } : { opacity: 0, y: -3 }}
-                  transition={reduce ? { duration: 0.01 } : { duration: 0.18, ease: EASE }}
-                  className="rounded-inner rounded-tl-[4px] bg-surface/75 px-3.5 py-3 text-[14px] leading-relaxed text-ink"
-                >
-                  {activeAnswer}
-                </motion.div>
-              </AnimatePresence>
+            {/* Prepared assistant answers (zero network calls, crisp light drawer) */}
+            <div className="min-w-0 border-t border-line pt-3.5">
+              <div className="flex items-center justify-between gap-2">
+                <div className="flex items-center gap-2">
+                  <span
+                    aria-hidden="true"
+                    className="grid size-6 shrink-0 place-items-center rounded-[5px] border border-champagne/40 bg-champagne-wash text-champagne-ink"
+                  >
+                    <Sparkles className="size-3.5" strokeWidth={1.9} />
+                  </span>
+                  <span className="text-[14px] font-semibold text-ink">
+                    Example answers
+                  </span>
+                </div>
+                <span className="font-mono text-[0.64rem] tracking-[0.12em] text-slate uppercase">
+                  Assistant
+                </span>
+              </div>
+              <p className="mt-1.5 text-[13px] leading-snug text-ink-soft">
+                Your assistant answers customers for you. Tap a question.
+              </p>
+
+              <div className="mt-2.5 flex flex-wrap gap-2">
+                {b.questions.map((q, i) => {
+                  const active = i === question;
+                  return (
+                    <button
+                      key={q.q}
+                      type="button"
+                      aria-pressed={active}
+                      onClick={() => onAsk(i)}
+                      className={cn(
+                        "relative min-h-10 cursor-pointer rounded-[6px] border px-3 py-2 text-left text-[13px] leading-snug transition focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink",
+                        active
+                          ? "border-champagne font-medium text-ink"
+                          : "border-line-strong bg-bg/65 text-ink-soft hover:border-champagne/70 hover:text-ink",
+                      )}
+                    >
+                      {active && !reduce ? (
+                        <motion.span
+                          layoutId={`owner-q-${b.id}`}
+                          aria-hidden="true"
+                          transition={PILL}
+                          className="absolute inset-0 rounded-[5px] bg-champagne-wash"
+                        />
+                      ) : active ? (
+                        <span aria-hidden="true" className="absolute inset-0 rounded-[5px] bg-champagne-wash" />
+                      ) : null}
+                      <span className="relative z-10">{q.q}</span>
+                    </button>
+                  );
+                })}
+              </div>
+
+              <div aria-live="polite" className="mt-2.5 overflow-hidden">
+                <AnimatePresence mode="wait" initial={false}>
+                  <motion.div
+                    key={`${b.id}-${question}`}
+                    initial={reduce ? false : { opacity: 0.3, y: 4 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    exit={reduce ? { opacity: 0 } : { opacity: 0, y: -3 }}
+                    transition={reduce ? { duration: 0.01 } : { duration: 0.18, ease: EASE }}
+                    className="rounded-[6px] border border-line bg-surface/65 px-3.5 py-3 text-[13.5px] leading-relaxed text-ink"
+                  >
+                    {activeAnswer}
+                  </motion.div>
+                </AnimatePresence>
+              </div>
             </div>
           </div>
         </Spotlight>

@@ -3,8 +3,8 @@
 import { useEffect, useReducer, useRef, useState } from "react";
 import { flushSync } from "react-dom";
 import gsap from "gsap";
-import { AnimatePresence, motion } from "motion/react";
-import { ArrowDown } from "lucide-react";
+import { motion } from "motion/react";
+import { ArrowDown, ArrowRight } from "lucide-react";
 import { services } from "@/lib/content";
 import { businesses, businessOf, counterOf, demoReducer, initialDemo, NAME_MAX, rowsOf, shownName, typedName } from "@/lib/demo";
 import { scrollToId, scrollToY } from "@/lib/scroll";
@@ -13,27 +13,37 @@ import { useStill } from "@/lib/use-still";
 import { cn } from "@/lib/utils";
 import { SERVICE_EVENT, type ServiceChoice } from "./quote-form";
 import { RibbonMark } from "./ribbon-line";
-import Spotlight from "./spotlight";
 import { Sign } from "./try-it/business-art";
 import Found from "./try-it/found";
 import OrderDot from "./try-it/order-dot";
 import Owner from "./try-it/owner";
 import Website from "./try-it/website";
 import { Button } from "./ui/button";
-import { EASE, PILL } from "@/lib/motion";
+import { PILL } from "@/lib/motion";
 
 const MENU = 72; // px the menu covers at the top
 const PHONE_BAR = 100; // px the call and quote bar covers at the bottom of a phone, with room for a home indicator
 const ROOM = 16; // px left free above and below
 const clearArea = () => ({ top: MENU, bottom: window.innerHeight - (window.innerWidth < 640 ? PHONE_BAR : 0) });
 
+// Concise starting-point notes grounded directly in Falcro Groups' real services (lib/content.ts)
+const serviceNotes: Record<string, string> = {
+  websites: "Sites you update yourself",
+  apps: "Orders, stock, billing & staff",
+  ai: "24/7 replies & less typing",
+  design: "Logos, cards & social look",
+  seo: "Maps, local search & reports",
+  "not-sure": "Talk it through with us",
+};
+
 /* The live example: a sample business that works with nothing typed in, and takes the visitor's own name if they want.
-   One order crosses from the customer's side to the owner's. Rules and content: lib/demo.ts. Nothing typed here is stored or sent. */
+   One order crosses from the customer's storefront to the owner's obsidian console. Rules and content: lib/demo.ts.
+   Nothing typed here is stored or sent. */
 export default function TryIt() {
   const [state, act] = useReducer(demoReducer, initialDemo);
   const [riding, setRiding] = useState(false);
   const [personal, setPersonal] = useState(false); // the name field is open
-  const [opened, setOpened] = useState(false); // phones show only the shop sign and one button until this is asked for
+  const [opened, setOpened] = useState(false); // phones show only the nameplate and one button until this is asked for
   const rest = opened ? "" : "max-sm:hidden";
   const opener = useRef<HTMLDivElement>(null);
   const stages = useRef<HTMLDivElement>(null);
@@ -82,7 +92,7 @@ export default function TryIt() {
     scrollToY(window.scrollY + topOf(fits ? "try-owner" : "try-order-to") - top - ROOM);
   };
 
-  // A phone's keyboard opens over the sign under the field: move up just enough to see the name on it, with the field
+  // A phone's keyboard opens over the nameplate under the field: move up just enough to see the name on it, with the field
   // still below the menu. On some phones the whole page gets shorter and the phone bar sits on top of the keyboard.
   useEffect(() => {
     const screen = window.visualViewport;
@@ -108,7 +118,7 @@ export default function TryIt() {
     const before = sign.current?.getBoundingClientRect().top ?? 0;
     flushSync(() => setOpened(true));
     opener.current?.focus({ preventScroll: true });
-    // a button has come in above the sign: keep the sign where the visitor is looking
+    // a button has come in above the nameplate: keep the nameplate where the visitor is looking
     window.scrollBy({ top: (sign.current?.getBoundingClientRect().top ?? 0) - before, behavior: "instant" });
     if (still || !opener.current || !stages.current) return;
     gsap.from([opener.current, stages.current], { opacity: 0, y: 24, duration: 0.5, ease: "power3.out", stagger: 0.1, clearProps: "all" });
@@ -129,40 +139,68 @@ export default function TryIt() {
     if (byKeyboard) document.querySelector<HTMLElement>("#quote input")?.focus({ preventScroll: true });
   };
 
+  // Preload all 5 facade & banner WebP pairs cleanly after mount so tab switching is instant with zero flash
+  useEffect(() => {
+    businesses.forEach((item) => {
+      const full = new window.Image();
+      full.src = `/try-it/${item.id}.webp`;
+      const banner = new window.Image();
+      banner.src = `/try-it/${item.id}-banner.webp`;
+    });
+  }, []);
+
+  const handoffChoices = [...services.map((s) => ({ id: s.id, name: s.name })), { id: "not-sure", name: "Not sure yet" }];
+
   return (
-    <section id="try" aria-labelledby="try-h" className="relative pt-24 pb-16 sm:pt-32">
+    <section id="try" aria-labelledby="try-h" className="relative pt-20 pb-14 sm:pt-24">
       <RibbonMark line="a" className="top-0 left-1/2" />
       <div className="mx-auto w-full max-w-[1240px] px-5 sm:px-8">
         <div className="relative">
-          <RibbonMark line="a" className="-top-4 -left-2.5 sm:-left-4" />
-          <div className="grid gap-10 lg:grid-cols-2 lg:items-center lg:gap-16">
-            <div>
-              <h2 id="try-h" className="max-w-[16ch] text-[clamp(2rem,4vw,3.25rem)] leading-[1.06] tracking-[-0.03em] text-ink">
+          <RibbonMark line="a" className="-top-6 -left-2.5 sm:-left-6 lg:-left-7" />
+          <div className="grid gap-8 lg:grid-cols-12 lg:items-center lg:gap-10">
+            <div className="lg:col-span-5">
+              <div className="mb-4 flex items-center gap-2.5">
+                <span aria-hidden="true" className="h-px w-7 bg-champagne" />
+                <span className="font-mono text-[0.72rem] font-medium tracking-[0.14em] text-champagne-ink uppercase">
+                  Live Example
+                </span>
+              </div>
+              <h2 id="try-h" className="max-w-[15.5ch] text-[clamp(2rem,4vw,3.25rem)] leading-[1.05] tracking-[-0.032em] text-ink">
                 See what your business could look like online.
               </h2>
-              <p className="mt-4 max-w-[46ch] text-[1.08rem] text-ink-soft">
+              <p className="mt-4 max-w-[46ch] text-[1.06rem] leading-relaxed text-ink-soft">
                 Explore a live example of how a business can attract customers, showcase its services and receive orders.
               </p>
               <div className={cn("mt-7 flex flex-col gap-3 sm:flex-row sm:flex-wrap", rest)}>
-                <Button asChild className="max-sm:hidden">
+                <Button asChild className="try-cta-bevel max-sm:hidden">
                   <a href="#try-stages">
                     Explore a sample business
                     <ArrowDown className="size-4" strokeWidth={1.75} aria-hidden />
                   </a>
                 </Button>
                 {personal ? null : (
-                  <Button ref={personalise} variant="secondary" aria-expanded={false} onClick={() => setPersonal(true)} className="cursor-pointer">
+                  <Button
+                    ref={personalise}
+                    variant="secondary"
+                    aria-expanded={false}
+                    onClick={() => setPersonal(true)}
+                    className="cursor-pointer border-line-strong bg-raised hover:border-ink/50 hover:bg-raised"
+                  >
                     Personalise it for my business
                   </Button>
                 )}
               </div>
               {personal ? (
-                <div className="mt-6 grid max-w-[32rem] gap-2">
+                <div className="mt-6 grid max-w-[30rem] gap-2">
                   <div className="flex items-center justify-between gap-4">
-                    <label htmlFor="try-name" className="text-[0.95rem] font-medium text-ink">
+                    <label htmlFor="try-name" className="text-[0.92rem] font-medium text-ink">
                       Your business name
                     </label>
-                    <button type="button" onClick={backToSample} className="min-h-11 cursor-pointer text-[0.95rem] text-ink underline decoration-champagne underline-offset-[0.3em] transition hover:text-champagne-ink">
+                    <button
+                      type="button"
+                      onClick={backToSample}
+                      className="min-h-11 cursor-pointer text-[0.9rem] text-ink underline decoration-champagne underline-offset-[0.3em] transition hover:text-champagne-ink"
+                    >
                       Use the sample name
                     </button>
                   </div>
@@ -183,74 +221,102 @@ export default function TryIt() {
                     onKeyDown={(e) => {
                       if (e.key === "Enter" && !e.nativeEvent.isComposing) e.currentTarget.blur();
                     }}
-                    className="h-14 w-full rounded-inner border border-slate/80 bg-raised px-4 text-[1.05rem] text-ink outline-none transition-[border-color,box-shadow] hover:border-slate focus:border-ink focus:shadow-[0_0_0_3px_rgb(184_149_94/0.25)]"
+                    className="h-12 w-full rounded-[6px] border border-line-strong bg-raised px-4 text-[1rem] text-ink outline-none transition-[border-color,box-shadow] hover:border-slate focus:border-ink focus:shadow-[0_0_0_3px_rgb(198_139_64/0.22)]"
                   />
-                  <p id="try-name-note" className="text-[0.95rem] text-slate">
+                  <p id="try-name-note" className="text-[0.88rem] text-slate">
                     It appears in every example below. We only see it if you send the quote form.
                   </p>
                 </div>
               ) : null}
             </div>
 
-            <div>
-              <div ref={sign} className="overflow-hidden">
-                <AnimatePresence mode="wait" initial={false}>
-                  <motion.div
-                    key={b.id}
-                    initial={still ? false : { opacity: 0.2, y: 6 }}
-                    animate={{ opacity: 1, y: 0 }}
-                    exit={still ? { opacity: 0 } : { opacity: 0, y: -4 }}
-                    transition={still ? { duration: 0.01 } : { duration: 0.24, ease: EASE }}
-                  >
-                    <Sign id={b.id} name={name} />
-                  </motion.div>
-                </AnimatePresence>
+            <div className="lg:col-span-7">
+              <div ref={sign}>
+                <Sign id={b.id} name={name} kind={b.kind} />
               </div>
               {opened ? null : (
-                <Button size="lg" onClick={openAll} aria-expanded={false} className="mt-5 w-full cursor-pointer sm:hidden">
+                <Button size="lg" onClick={openAll} aria-expanded={false} className="try-cta-bevel mt-5 w-full cursor-pointer sm:hidden">
                   Try the live example
                   <ArrowDown className="size-4" strokeWidth={1.75} aria-hidden />
                 </Button>
               )}
               <div ref={opener} tabIndex={-1} className={cn("outline-none", rest)}>
-              <fieldset className="mt-5">
-                <legend className="text-[0.95rem] font-medium text-ink">Show me a</legend>
-                <div className="mt-2 flex flex-wrap gap-2">
-                  {businesses.map((x) => {
-                    const active = x.id === b.id;
-                    return (
-                      <label key={x.id} className="relative cursor-pointer">
-                        <input type="radio" name="try-type" value={x.id} checked={active} onChange={() => act({ type: "business", id: x.id })} className="peer sr-only" />
-                        <span className="relative inline-flex min-h-11 items-center rounded-full border border-line-strong bg-raised px-5 text-[0.95rem] text-ink transition peer-checked:border-champagne peer-checked:font-medium peer-focus-visible:outline-2 peer-focus-visible:outline-offset-3 peer-focus-visible:outline-ink hover:border-ink/40">
-                          {active && !still ? (
-                            <motion.span
-                              layoutId="try-type-pill"
-                              aria-hidden="true"
-                              transition={PILL}
-                              className="absolute inset-0 rounded-full bg-champagne"
-                            />
-                          ) : active ? (
-                            <span aria-hidden="true" className="absolute inset-0 rounded-full bg-champagne" />
-                          ) : null}
-                          <span className="relative z-10">{x.label}</span>
-                        </span>
-                      </label>
-                    );
-                  })}
-                </div>
-              </fieldset>
+                <fieldset className="mt-4">
+                  <legend className="font-mono text-[0.68rem] font-medium tracking-[0.12em] text-slate uppercase">
+                    Show me a
+                  </legend>
+                  <div className="mt-1.5 flex items-center gap-1 overflow-x-auto border-b border-line-strong pb-px [scrollbar-width:none] sm:flex-wrap sm:overflow-visible [&::-webkit-scrollbar]:hidden">
+                    {businesses.map((x) => {
+                      const active = x.id === b.id;
+                      return (
+                        <label key={x.id} className="relative shrink-0 cursor-pointer">
+                          <input
+                            type="radio"
+                            name="try-type"
+                            value={x.id}
+                            checked={active}
+                            onChange={() => act({ type: "business", id: x.id })}
+                            className="peer sr-only"
+                          />
+                          <span
+                            className={cn(
+                              "relative inline-flex min-h-11 items-center px-3.5 text-[0.92rem] whitespace-nowrap transition-colors peer-focus-visible:outline-2 peer-focus-visible:-outline-offset-2 peer-focus-visible:outline-ink sm:px-4",
+                              active ? "font-semibold text-ink" : "font-medium text-ink-soft hover:text-ink",
+                            )}
+                          >
+                            <span>{x.label}</span>
+                            {active && !still ? (
+                              <motion.span
+                                layoutId="try-type-tab"
+                                aria-hidden="true"
+                                transition={PILL}
+                                className="absolute right-0 -bottom-px left-0 h-[2px] bg-champagne"
+                              />
+                            ) : active ? (
+                              <span
+                                aria-hidden="true"
+                                className="absolute right-0 -bottom-px left-0 h-[2px] bg-champagne"
+                              />
+                            ) : null}
+                          </span>
+                        </label>
+                      );
+                    })}
+                  </div>
+                </fieldset>
               </div>
             </div>
           </div>
 
-          <div ref={stages} id="try-stages" className={cn("relative mt-14 sm:mt-16", rest)}>
+          <div ref={stages} id="try-stages" className={cn("relative mt-12 sm:mt-14", rest)}>
             <Found b={b} name={name} />
-            <RibbonMark line="a" className="-left-2.5 sm:-left-4" />
-            <div className="relative mt-20 grid gap-20 lg:grid-cols-2 lg:gap-24">
-              <RibbonMark line="a" className="top-0 -left-2.5 sm:-left-4 lg:left-1/2" />
-              <RibbonMark line="a" id="try-order-rail" className="bottom-0 -left-2.5 sm:-left-4 lg:left-1/2" />
-              <Website b={b} name={name} item={state.item} sent={state.phase !== "idle"} waiting={state.phase === "sent" && !riding} arrived={state.phase === "arrived"} onItem={(index) => act({ type: "item", index })} onSend={() => act({ type: "send" })} onSee={seeOwner} onReset={() => act({ type: "reset" })} />
-              <Owner b={b} name={name} rows={rowsOf(state)} count={counterOf(state)} arrived={state.phase === "arrived"} question={state.question} onAsk={(index) => act({ type: "ask", index })} />
+            <div aria-hidden="true" className="relative h-7">
+              <RibbonMark line="a" className="bottom-0 -left-2.5 sm:-left-6 lg:-left-7" />
+            </div>
+            <div className="relative mt-10 grid gap-14 lg:grid-cols-2 lg:gap-20">
+              <RibbonMark line="a" className="top-0 -left-2.5 sm:-left-6 lg:left-1/2" />
+              <RibbonMark line="a" id="try-order-rail" className="bottom-0 -left-2.5 sm:-left-6 lg:left-1/2" />
+              <Website
+                b={b}
+                name={name}
+                item={state.item}
+                sent={state.phase !== "idle"}
+                waiting={state.phase === "sent" && !riding}
+                arrived={state.phase === "arrived"}
+                onItem={(index) => act({ type: "item", index })}
+                onSend={() => act({ type: "send" })}
+                onSee={seeOwner}
+                onReset={() => act({ type: "reset" })}
+              />
+              <Owner
+                b={b}
+                name={name}
+                rows={rowsOf(state)}
+                count={counterOf(state)}
+                arrived={state.phase === "arrived"}
+                question={state.question}
+                onAsk={(index) => act({ type: "ask", index })}
+              />
             </div>
             {travelling && !still ? <OrderDot within={stages} from="try-order-from" rail="try-order-rail" to="try-order-to" onLanded={() => act({ type: "arrive" })} /> : null}
           </div>
@@ -260,24 +326,62 @@ export default function TryIt() {
             {state.phase === "arrived" ? `New in ${b.ownerTitle}: ${b.items[state.item].name}. It is first in the list. ${b.counter.label}: ${counterOf(state)}.` : null}
           </p>
 
-          <Spotlight className={cn("relative mt-20 rounded-card border border-line bg-raised p-6 text-center shadow-soft sm:p-10", rest)}>
-            <RibbonMark line="a" className="top-0 -left-2.5 sm:-left-4 lg:left-1/2" />
-            <h3 className="relative z-10 text-[clamp(1.25rem,2.4vw,1.5rem)] leading-tight [overflow-wrap:anywhere] text-ink">
-              What should we help {typedName(state) ? <span className="text-gold-text">{name}</span> : "you"} with first?
-            </h3>
-            <div className="relative z-10 mt-6 grid gap-2.5 sm:flex sm:flex-wrap sm:justify-center">
-              {[...services.map((s) => ({ id: s.id, name: s.name })), { id: "not-sure", name: "Not sure yet" }].map((s) => (
-                <button
-                  key={s.id}
-                  type="button"
-                  onClick={(e) => chooseService(s.id, e.detail === 0)}
-                  className="min-h-11 cursor-pointer rounded-full border border-line-strong bg-bg px-5 text-[0.95rem] text-ink transition-[background-color,border-color,transform] ease-out-quart hover:-translate-y-0.5 hover:border-champagne hover:bg-champagne-wash active:translate-y-0"
-                >
-                  {s.name}
-                </button>
-              ))}
+          {/* Refined warm-sand/ivory 2×3 architectural handoff band — harmonious with the cream page */}
+          <div className={cn("relative mt-14 overflow-hidden rounded-[10px] border border-line-strong bg-surface/85 p-6 text-ink shadow-[0_1px_2px_rgb(22_24_27/0.04),0_20px_40px_-24px_rgb(60_40_10/0.2)] sm:p-10 lg:p-12", rest)}>
+            <RibbonMark line="a" className="top-0 -left-2.5 sm:-left-6 lg:left-1/2" />
+            <span aria-hidden="true" className="pointer-events-none absolute top-3 left-3 h-3 w-3 border-t border-l border-champagne/55" />
+            <span aria-hidden="true" className="pointer-events-none absolute right-3 bottom-3 h-3 w-3 border-r border-b border-champagne/55" />
+
+            <div className="relative z-10 grid gap-8 lg:grid-cols-[0.8fr_1.2fr] lg:items-center lg:gap-12">
+              <div className="min-w-0">
+                <div className="mb-3 flex items-center gap-2.5">
+                  <span aria-hidden="true" className="h-px w-6 bg-champagne" />
+                  <span className="font-mono text-[0.68rem] font-medium tracking-[0.14em] text-champagne-ink uppercase">
+                    Falcro Groups · Next step
+                  </span>
+                </div>
+                <h3 className="text-[clamp(1.45rem,2.6vw,1.95rem)] leading-[1.15] tracking-[-0.025em] [overflow-wrap:anywhere] text-ink">
+                  What should we help {typedName(state) ? <span className="text-gold-text">{name}</span> : "you"} with first?
+                </h3>
+                <p className="mt-3 max-w-[38ch] text-[0.98rem] leading-relaxed text-ink-soft">
+                  Pick a starting point and we will pre-fill the quote form below.
+                </p>
+                <p className="mt-4 border-t border-line-strong/80 pt-3.5 text-[0.86rem] text-slate">
+                  Scope, timeline and cost in writing before work begins.
+                </p>
+              </div>
+
+              <div className="grid grid-cols-1 gap-2.5 sm:grid-cols-2 lg:grid-cols-3">
+                {handoffChoices.map((s, idx) => (
+                  <button
+                    key={s.id}
+                    type="button"
+                    onClick={(e) => chooseService(s.id, e.detail === 0)}
+                    className="group flex min-h-[90px] cursor-pointer flex-col justify-between gap-2 rounded-[6px] border border-line-strong bg-raised p-4 text-left shadow-[0_1px_2px_rgb(22_24_27/0.03)] transition-[background-color,border-color,box-shadow,transform] duration-200 ease-out-quart hover:-translate-y-0.5 hover:border-champagne hover:bg-champagne-wash/55 hover:shadow-[0_10px_20px_-14px_rgb(60_40_10/0.25)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink active:translate-y-0"
+                  >
+                    <div className="flex w-full items-center justify-between gap-2">
+                      <span className="font-mono text-[0.68rem] font-medium tracking-[0.08em] text-champagne-ink tabular">
+                        {String(idx + 1).padStart(2, "0")}
+                      </span>
+                      <ArrowRight
+                        className="size-3.5 shrink-0 text-champagne-ink transition-transform duration-200 ease-out-quart group-hover:translate-x-0.5"
+                        strokeWidth={1.85}
+                        aria-hidden="true"
+                      />
+                    </div>
+                    <div className="min-w-0">
+                      <span className="block font-display text-[0.95rem] leading-snug font-semibold text-ink">
+                        {s.name}
+                      </span>
+                      <span className="mt-0.5 block text-[0.78rem] leading-snug text-slate">
+                        {serviceNotes[s.id] ?? ""}
+                      </span>
+                    </div>
+                  </button>
+                ))}
+              </div>
             </div>
-          </Spotlight>
+          </div>
         </div>
       </div>
     </section>

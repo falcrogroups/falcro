@@ -57,6 +57,7 @@ function Shade({ id, samples, strand, from, to }: { id: string; samples: RibbonS
 const Ribbon = memo(function Ribbon({ line: { name, samples, pieces }, wrap, still }: { line: Line; wrap: RefObject<HTMLDivElement | null>; still: boolean }) {
   const group = useRef<SVGGElement>(null);
   const started = useRef(false); // already drawn once; a new layout must not replay it
+  const ghostD = samples.map((s, i) => `${i === 0 ? "M" : "L"}${s.x.toFixed(1)} ${s.y.toFixed(1)}`).join("");
 
   // draw it down to where the reader is
   useIsomorphicLayoutEffect(() => {
@@ -107,18 +108,30 @@ const Ribbon = memo(function Ribbon({ line: { name, samples, pieces }, wrap, sti
   }, [samples, pieces, wrap, still]);
 
   return (
-    <g ref={group} data-ribbon-line={name}>
-      {pieces.map(({ from, to }, k) =>
-        ([0, 1] as const).map((s) => {
-          const id = `ribbon-${name}-${k}-${s}`;
-          return (
-            <g key={id}>
-              <Shade id={id} samples={samples} strand={s} from={from} to={to} />
-              <path fill={`url(#${id})`} />
-            </g>
-          );
-        }),
-      )}
+    <g data-ribbon-track={name}>
+      {ghostD ? (
+        <path
+          d={ghostD}
+          fill="none"
+          strokeWidth="1.5"
+          strokeLinecap="round"
+          strokeLinejoin="round"
+          className="try-ghost-rail"
+        />
+      ) : null}
+      <g ref={group} data-ribbon-line={name}>
+        {pieces.map(({ from, to }, k) =>
+          ([0, 1] as const).map((s) => {
+            const id = `ribbon-${name}-${k}-${s}`;
+            return (
+              <g key={id}>
+                <Shade id={id} samples={samples} strand={s} from={from} to={to} />
+                <path fill={`url(#${id})`} />
+              </g>
+            );
+          }),
+        )}
+      </g>
     </g>
   );
 });
