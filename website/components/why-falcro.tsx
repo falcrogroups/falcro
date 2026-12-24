@@ -18,9 +18,19 @@ const CUT = {
   head: "polygon(70% 40%, 100% 40%, 100% 80%, 61.6% 80%, 70.4% 59.5%, 71% 52%)",
 };
 
-// The logo's own ring around a person's initials. The picture is 510 × 440 with the ring off its centre
-// (RING_AT in lib/intro.ts), so it is scaled and moved until the ring fills this 64px box.
-const RING = { backgroundImage: "url(/intro/ring-small.webp)", backgroundSize: "97.5px 84.1px", backgroundPosition: "-21.5px -17.3px" };
+// Crisp vector ring around a person's initials — stays sharp at every DPR with zero raster offset clipping.
+function AvatarRing({ initials }: { initials: string }) {
+  return (
+    <span aria-hidden="true" className="relative grid size-16 shrink-0 place-items-center rounded-full font-display text-[0.95rem] font-bold text-champagne-ink">
+      <svg viewBox="0 0 64 64" className="pointer-events-none absolute inset-0 size-full" fill="none">
+        <circle cx="32" cy="32" r="29" stroke="#c68b40" strokeOpacity="0.32" strokeWidth="1.25" />
+        <circle cx="32" cy="32" r="24.5" stroke="#b87e34" strokeWidth="2.5" />
+        <circle cx="32" cy="32" r="24.5" stroke="#f2d6a0" strokeOpacity="0.6" strokeWidth="0.75" strokeDasharray="36 120" strokeDashoffset="-18" />
+      </svg>
+      <span className="relative">{initials}</span>
+    </span>
+  );
+}
 
 /*
   Why Falcro: the mark puts itself together with scroll (CSS view-timeline where supported, GSAP ScrollTrigger fallback),
@@ -97,15 +107,16 @@ export default function WhyFalcro() {
                 className="mx-auto block h-auto w-full md:drop-shadow-[0_18px_28px_rgb(60_40_10/0.14)]"
               />
               <div data-parts aria-hidden="true" className="invisible absolute inset-0 [&_img]:absolute [&_img]:inset-0 [&_img]:size-full">
-                <img data-part="ring" src="/intro/arcs.webp" alt="" loading="lazy" style={{ transformOrigin: "54.8% 58.6%" }} />
-                <img data-part="tail" src="/intro/bird.webp" alt="" loading="lazy" style={{ clipPath: CUT.tail, transformOrigin: "52% 61%" }} />
-                <img data-part="wing" src="/intro/bird.webp" alt="" loading="lazy" style={{ clipPath: CUT.wing, transformOrigin: "60% 66%" }} />
-                <img data-part="head" src="/intro/bird.webp" alt="" loading="lazy" style={{ clipPath: CUT.head, transformOrigin: "70% 56%" }} />
+                <img data-part="ring" src="/intro/arcs.webp" alt="" decoding="async" style={{ transformOrigin: "54.8% 58.6%" }} />
+                <img data-part="tail" src="/intro/bird.webp" alt="" decoding="async" style={{ clipPath: CUT.tail, transformOrigin: "52% 61%" }} />
+                <img data-part="wing" src="/intro/bird.webp" alt="" decoding="async" style={{ clipPath: CUT.wing, transformOrigin: "60% 66%" }} />
+                <img data-part="head" src="/intro/bird.webp" alt="" decoding="async" style={{ clipPath: CUT.head, transformOrigin: "70% 56%" }} />
               </div>
               <span aria-hidden="true" className="shine absolute inset-0 max-md:hidden">
                 <i />
               </span>
             </motion.div>
+            <p className="mt-4 text-center text-[0.9rem] text-slate">Fal for falcon, fast. Cro for crow, knowledgeable.</p>
           </div>
         </div>
 
@@ -124,13 +135,11 @@ export default function WhyFalcro() {
         </div>
       </div>
 
-      <h3 className="mt-14 text-[1.5rem] leading-tight text-ink sm:mt-20 sm:text-[1.75rem]">The people behind Falcro</h3>
+      <h2 className="mt-14 text-[1.5rem] leading-tight text-ink sm:mt-20 sm:text-[1.75rem]">The people behind Falcro</h2>
       <ul className="mt-7 grid gap-x-8 gap-y-6 sm:grid-cols-2 lg:grid-cols-4">
         {team.map((m) => (
           <li key={m.name} className="flex items-center gap-4">
-            <span aria-hidden="true" style={RING} className="grid size-16 shrink-0 place-items-center bg-no-repeat font-display text-[0.95rem] font-bold text-champagne-ink">
-              {m.initials}
-            </span>
+            <AvatarRing initials={m.initials} />
             <div className="min-w-0">
               <p className="font-display text-[1.08rem] leading-snug font-bold text-ink">{m.name}</p>
               <p className="mt-0.5 text-[0.95rem] leading-snug text-ink-soft">{m.role}</p>
@@ -138,7 +147,6 @@ export default function WhyFalcro() {
           </li>
         ))}
       </ul>
-      <p className="mt-10 text-[0.95rem] text-slate">Fal for falcon, fast. Cro for crow, knowledgeable.</p>
     </>
   );
 }

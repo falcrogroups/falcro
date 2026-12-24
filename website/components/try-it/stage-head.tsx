@@ -8,7 +8,7 @@ export function StageHead({ n, name, tag, children }: { n: number; name: string;
       {tag ? (
         <div className="mb-3 flex items-center gap-2.5">
           <span aria-hidden="true" className="h-px w-6 bg-champagne" />
-          <span className="font-mono text-[0.72rem] font-medium tracking-[0.14em] text-champagne-ink uppercase">
+          <span className="font-sans text-[0.74rem] font-medium tracking-[0.08em] text-champagne-ink uppercase">
             {tag}
           </span>
         </div>
@@ -30,7 +30,7 @@ export function SampleNote({ children, tone = "default" }: { children: ReactNode
   if (tone === "editorial") {
     return (
       <figcaption className="mb-3.5 flex flex-wrap items-baseline gap-x-2.5 gap-y-1 text-[0.82rem] leading-snug text-slate">
-        <span className="inline-block rounded-[4px] border border-line-strong bg-raised px-1.5 py-0.5 font-mono text-[0.68rem] font-medium tracking-[0.1em] text-champagne-ink uppercase">
+        <span className="inline-block rounded-[4px] border border-line-strong bg-raised px-1.5 py-0.5 font-sans text-[0.6875rem] font-semibold tracking-[0.06em] text-champagne-ink uppercase">
           Sample
         </span>
         <span className="min-w-0 flex-1">{children}</span>

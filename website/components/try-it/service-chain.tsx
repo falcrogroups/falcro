@@ -25,27 +25,24 @@ const ICONS: Record<string, LucideIcon> = {
 };
 
 const DESKTOP_NODES = [
-  { x: 8.5, y: 39, side: "above" as const },
-  { x: 25.1, y: 61, side: "below" as const },
-  { x: 41.7, y: 37, side: "above" as const },
-  { x: 58.3, y: 63, side: "below" as const },
-  { x: 74.9, y: 39, side: "above" as const },
-  { x: 91.5, y: 61, side: "below" as const },
+  { x: 10, y: 39, side: "above" as const },
+  { x: 26, y: 61, side: "below" as const },
+  { x: 42, y: 37, side: "above" as const },
+  { x: 58, y: 63, side: "below" as const },
+  { x: 74, y: 39, side: "above" as const },
+  { x: 90, y: 61, side: "below" as const },
 ];
 
 const DESKTOP_WAVE_D = [
   "M 0 140",
-  "C 42 140, 62 109.2, 102 109.2",
-  "C 168 109.2, 234 170.8, 301.2 170.8",
-  "C 368 170.8, 434 103.6, 500.4 103.6",
-  "C 567 103.6, 633 176.4, 699.6 176.4",
-  "C 766 176.4, 832 109.2, 898.8 109.2",
-  "C 965 109.2, 1031 170.8, 1098 170.8",
-  "C 1142 170.8, 1168 140, 1200 140",
+  "C 48 140, 72 109.2, 120 109.2",
+  "C 216 109.2, 216 170.8, 312 170.8",
+  "C 408 170.8, 408 103.6, 504 103.6",
+  "C 600 103.6, 600 176.4, 696 176.4",
+  "C 792 176.4, 792 109.2, 888 109.2",
+  "C 984 109.2, 984 170.8, 1080 170.8",
+  "C 1128 170.8, 1152 140, 1200 140",
 ].join(" ");
-
-const MOBILE_WAVE_D =
-  "M 27 0 C 27 22, 23 40, 23 60 C 23 100, 31 125, 31 165 C 31 205, 23 230, 23 270 C 23 310, 31 335, 31 375 C 31 415, 23 440, 23 480 C 23 500, 27 510, 27 520";
 
 export default function ServiceChain({
   choices,
@@ -63,14 +60,11 @@ export default function ServiceChain({
   return (
     <div className={cn("relative mt-16 pt-12 pb-6 sm:mt-20 sm:pt-14 sm:pb-8", className)}>
       <RibbonMark line="a" className="top-0 -left-2.5 sm:-left-6 lg:left-1/2" />
-      <div aria-hidden="true" className="pointer-events-none absolute top-0 left-1/2 hidden -translate-x-1/2 -translate-y-1/2 lg:block">
-        <span className="block size-2.5 rounded-full bg-champagne ring-[5px] ring-champagne/20" />
-      </div>
 
       <div className="mx-auto max-w-[38rem] text-center">
         <div className="mb-3 flex items-center justify-center gap-3">
           <span aria-hidden="true" className="h-px w-8 bg-line-strong" />
-          <span className="font-mono text-[0.68rem] font-medium tracking-[0.14em] text-champagne-ink uppercase">
+          <span className="font-sans text-[0.74rem] font-medium tracking-[0.08em] text-champagne-ink uppercase">
             Falcro Groups · Next step
           </span>
           <span aria-hidden="true" className="h-px w-8 bg-line-strong" />
@@ -84,7 +78,7 @@ export default function ServiceChain({
       </div>
 
       {/* DESKTOP (lg+): Horizontal bronze wave + 6 sculpted orbs (zero idle repaint cost) */}
-      <div className="relative mt-10 hidden h-[280px] w-full lg:block">
+      <div className="relative mt-10 hidden h-[310px] w-full lg:block">
         {/* Static crisp SVG curve — rendered once, never repainted per frame */}
         <svg
           aria-hidden="true"
@@ -147,20 +141,20 @@ export default function ServiceChain({
                     isDimmed && "opacity-70",
                   )}
                 >
-                  {/* Title mathematically dead-center above/below orb (ArrowRight sits outside layout flow) */}
+                  {/* Title dead-center above/below orb and part of the clickable/hoverable hit target */}
                   <span
                     className={cn(
-                      "pointer-events-none absolute left-1/2 w-[184px] -translate-x-1/2 text-center transition-transform duration-200 ease-out-quart",
+                      "absolute left-1/2 w-[144px] -translate-x-1/2 text-center transition-transform duration-200 ease-out-quart motion-reduce:transform-none motion-reduce:transition-none xl:w-[178px]",
                       pos.side === "above"
                         ? "bottom-[calc(100%+18px)] group-hover:-translate-y-0.5"
                         : "top-[calc(100%+18px)] group-hover:translate-y-0.5",
                     )}
                   >
-                    <span className="relative inline-block font-display text-[0.95rem] leading-tight font-semibold text-ink">
+                    <span className="relative inline-block font-display text-[0.92rem] leading-tight font-semibold text-ink xl:text-[0.95rem]">
                       {choice.name}
                       <ArrowRight
                         aria-hidden="true"
-                        className="absolute top-1/2 -right-5 size-3.5 -translate-y-1/2 -translate-x-1 text-champagne-ink opacity-0 transition-[opacity,transform] duration-200 ease-out-quart group-hover:translate-x-0 group-hover:opacity-100 group-focus-visible:translate-x-0 group-focus-visible:opacity-100"
+                        className="absolute top-1/2 left-full ml-1 size-3.5 -translate-y-1/2 -translate-x-1 text-champagne-ink opacity-0 transition-[opacity,transform] duration-200 ease-out-quart group-hover:translate-x-0 group-hover:opacity-100 group-focus-visible:translate-x-0 group-focus-visible:opacity-100 motion-reduce:transform-none motion-reduce:transition-none"
                         strokeWidth={2.1}
                       />
                     </span>
@@ -175,12 +169,12 @@ export default function ServiceChain({
                       aria-hidden="true"
                       className="try-node-ring absolute inset-0 rounded-full border border-champagne"
                     />
-                    <span className="try-node-orb relative grid size-full place-items-center rounded-full border border-champagne/85 text-champagne-ink">
+                    <span className="try-node-orb relative grid size-full place-items-center rounded-full border border-champagne/85 text-[#6b4717]">
                       <Icon className="size-[22px]" strokeWidth={1.7} aria-hidden="true" />
                     </span>
                     <span
                       aria-hidden="true"
-                      className="pointer-events-none absolute -top-1 -right-1 grid size-5 place-items-center rounded-full border border-line-strong bg-raised font-mono text-[0.6rem] font-medium text-ink-soft tabular shadow-[0_1px_2px_rgb(22_24_27/0.08)]"
+                      className="pointer-events-none absolute -top-1 -right-1 grid size-[22px] place-items-center rounded-full border border-line-strong bg-raised font-mono text-[0.6875rem] font-medium text-ink-soft tabular shadow-[0_1px_2px_rgb(22_24_27/0.08)]"
                     >
                       {String(idx + 1).padStart(2, "0")}
                     </span>
@@ -192,17 +186,12 @@ export default function ServiceChain({
         </ul>
       </div>
 
-      {/* MOBILE / TABLET (< lg): Vertical silk thread + crisp 54px orb-and-label rows */}
+      {/* MOBILE / TABLET (< lg): Crisp vertical bronze rail + 54px orb-and-label rows */}
       <div className="relative mx-auto mt-9 max-w-[30rem] lg:hidden">
-        <svg
+        <span
           aria-hidden="true"
-          viewBox="0 0 54 520"
-          preserveAspectRatio="none"
-          className="pointer-events-none absolute inset-y-2 left-0 h-[calc(100%-16px)] w-[54px]"
-        >
-          <path d={MOBILE_WAVE_D} fill="none" stroke="#d6c6a8" strokeOpacity="0.4" strokeWidth="5" strokeLinecap="round" vectorEffect="non-scaling-stroke" />
-          <path d={MOBILE_WAVE_D} fill="none" stroke="#c68b40" strokeOpacity="0.82" strokeWidth="1.6" strokeLinecap="round" vectorEffect="non-scaling-stroke" />
-        </svg>
+          className="pointer-events-none absolute top-7 bottom-7 left-[26px] w-[2px] rounded-full bg-gradient-to-b from-champagne/25 via-champagne/85 to-champagne/25"
+        />
 
         <ul className="relative space-y-3.5">
           {choices.map((choice, idx) => {
@@ -216,24 +205,24 @@ export default function ServiceChain({
                 >
                   <span className="relative block size-[54px] shrink-0">
                     <span aria-hidden="true" className="try-node-ring absolute inset-0 rounded-full border border-champagne" />
-                    <span className="try-node-orb relative grid size-full place-items-center rounded-full border border-champagne/85 text-champagne-ink">
+                    <span className="try-node-orb relative grid size-full place-items-center rounded-full border border-champagne/85 text-[#6b4717]">
                       <Icon className="size-5" strokeWidth={1.7} aria-hidden="true" />
                     </span>
                     <span
                       aria-hidden="true"
-                      className="pointer-events-none absolute -top-0.5 -right-0.5 grid size-[18px] place-items-center rounded-full border border-line-strong bg-raised font-mono text-[0.58rem] font-medium text-ink-soft tabular"
+                      className="pointer-events-none absolute -top-1 -right-1 grid size-[21px] place-items-center rounded-full border border-line-strong bg-raised font-mono text-[0.6875rem] font-medium text-ink-soft tabular"
                     >
                       {String(idx + 1).padStart(2, "0")}
                     </span>
                   </span>
-                  <span className="min-w-0 flex-1 border-b border-line/80 pb-3">
+                  <span className={cn("min-w-0 flex-1 pb-3", idx < choices.length - 1 && "border-b border-line/80")}>
                     <span className="flex items-center justify-between gap-2">
                       <span className="font-display text-[0.98rem] leading-snug font-semibold text-ink">
                         {choice.name}
                       </span>
                       <ArrowRight
                         aria-hidden="true"
-                        className="size-4 shrink-0 text-champagne-ink transition-transform duration-200 ease-out-quart group-hover:translate-x-1"
+                        className="size-4 shrink-0 text-champagne-ink transition-transform duration-200 ease-out-quart group-hover:translate-x-1 motion-reduce:transform-none motion-reduce:transition-none"
                         strokeWidth={1.85}
                       />
                     </span>

@@ -108,7 +108,7 @@ export default function Website({
               <Lock className="size-3 shrink-0 text-champagne-ink" strokeWidth={2} aria-hidden="true" />
               <span className="min-w-0 truncate font-medium">{name}</span>
             </div>
-            <span aria-hidden="true" className="hidden shrink-0 font-mono text-[0.64rem] tracking-[0.1em] text-slate uppercase sm:inline">
+            <span aria-hidden="true" className="hidden shrink-0 font-sans text-[0.7rem] font-medium tracking-[0.06em] text-slate uppercase sm:inline">
               Storefront
             </span>
           </div>
@@ -116,7 +116,7 @@ export default function Website({
           {/* Complete designed website hero with mini nav, live monogram, status & headline over the building facade */}
           <div
             aria-hidden="true"
-            className="relative flex min-h-[178px] w-full flex-col justify-between overflow-hidden border-b border-line bg-[#16181b] p-4 text-[#f7f1e6] sm:min-h-[188px] sm:p-5"
+            className="relative flex min-h-[146px] w-full flex-col justify-between overflow-hidden border-b border-line bg-[#16181b] p-4 text-[#f7f1e6] sm:min-h-[188px] sm:p-5"
           >
             <img
               src={`/try-it/${b.id}-banner.webp`}
@@ -131,17 +131,17 @@ export default function Website({
               className="pointer-events-none absolute inset-0"
               style={{
                 background:
-                  "linear-gradient(180deg, rgb(22 24 27 / 0.56) 0%, rgb(22 24 27 / 0.28) 42%, rgb(22 24 27 / 0.86) 100%)",
+                  "linear-gradient(180deg, rgb(22 24 27 / 0.68) 0%, rgb(22 24 27 / 0.34) 44%, rgb(22 24 27 / 0.88) 100%)",
               }}
             />
 
             {/* Mini storefront navigation bar */}
             <div className="relative z-10 flex items-center justify-between gap-3">
-              <span className="inline-flex items-center gap-2">
+              <span className="inline-flex min-w-0 items-center gap-2">
                 <span className="grid size-7 shrink-0 place-items-center rounded-[5px] border border-[#e8bc76]/55 bg-[#16181b]/75 font-display text-[11px] font-bold text-[#f2d6a0]">
                   {monogram}
                 </span>
-                <span className="font-mono text-[0.62rem] tracking-[0.12em] text-[#f2d6a0] uppercase">
+                <span className="truncate font-sans text-[0.7rem] font-medium tracking-[0.06em] text-[#f2d6a0] uppercase [text-shadow:0_1px_4px_rgb(0_0_0/0.6)]">
                   {b.kind}
                 </span>
               </span>
@@ -166,7 +166,7 @@ export default function Website({
               <legend className="sr-only">Choose one</legend>
               <p
                 aria-hidden="true"
-                className="mb-2.5 font-mono text-[0.68rem] font-medium tracking-[0.12em] text-slate uppercase"
+                className="mb-2.5 font-sans text-[0.75rem] font-medium tracking-[0.06em] text-slate uppercase"
               >
                 Choose one
               </p>
@@ -198,7 +198,7 @@ export default function Website({
                           <ItemArt id={b.id} index={i} active={checked} />
                           <span className="min-w-0">
                             <span className="block truncate text-[14.5px] leading-snug">{it.name}</span>
-                            <span className="block font-mono text-[0.64rem] tracking-[0.08em] text-slate uppercase tabular">
+                            <span className="block font-sans text-[0.7rem] font-medium tracking-[0.05em] text-slate uppercase tabular">
                               Option 0{i + 1}
                             </span>
                           </span>
@@ -229,8 +229,8 @@ export default function Website({
             <div className="grid min-w-0 grid-cols-[minmax(0,1fr)] gap-2.5 pt-1">
               {!sent ? (
                 <>
-                  <div className="flex h-12 items-center justify-between gap-3 rounded-[6px] border border-line bg-surface/75 px-3.5 text-[13.5px]">
-                    <span className="font-mono text-[0.7rem] tracking-[0.08em] text-slate uppercase">Selected</span>
+                  <div className="flex h-12 items-center justify-between gap-3 border-t border-line px-0.5 text-[13.5px]">
+                    <span className="font-sans text-[0.72rem] font-medium tracking-[0.06em] text-slate uppercase">Selected</span>
                     <span className="flex min-w-0 font-medium text-ink tabular">
                       <span className="truncate">{selected.name}</span>
                       {selected.price ? <span className="shrink-0 font-mono text-[13px] whitespace-pre"> · {selected.price}</span> : null}
@@ -253,18 +253,18 @@ export default function Website({
                     ref={confirmRef}
                     id="try-order-from"
                     tabIndex={-1}
-                    className="flex h-12 items-center justify-between gap-2 rounded-[6px] border border-champagne bg-champagne-wash/85 pr-1.5 pl-3.5 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink"
+                    className="flex min-h-[52px] items-center justify-between gap-2 rounded-[6px] border border-champagne bg-champagne-wash/85 py-1.5 pr-1.5 pl-3.5 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink"
                   >
-                    <span className="inline-flex items-center gap-2 text-[14px] font-medium text-ink">
+                    <span className="inline-flex min-w-0 items-center gap-2 text-[14px] leading-snug font-medium text-ink">
                       <span aria-hidden="true" className="grid size-5 shrink-0 place-items-center rounded-full bg-champagne text-ink">
                         <Check className="size-3" strokeWidth={2.75} />
                       </span>
-                      {b.sentLine}
+                      <span className="min-w-0">{b.sentLine}</span>
                     </span>
                     <button
                       type="button"
                       onClick={handleReset}
-                      className="min-h-9 shrink-0 cursor-pointer rounded-[4px] px-2.5 text-[13px] font-medium text-ink underline decoration-champagne underline-offset-[0.28em] transition hover:text-champagne-ink focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-ink"
+                      className="min-h-11 shrink-0 cursor-pointer rounded-[4px] px-2.5 text-[13px] font-medium text-ink underline decoration-champagne underline-offset-[0.28em] transition hover:text-champagne-ink focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-ink"
                     >
                       Try again
                     </button>

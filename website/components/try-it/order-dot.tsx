@@ -5,7 +5,7 @@ import { orderPath } from "@/lib/ribbon-path";
 import { useIsomorphicLayoutEffect } from "@/lib/use-isomorphic-layout-effect";
 
 const DURATION = 1000;
-const MENU = 60; // px from the top of the screen, just under the menu's edge
+const MENU = 72; // px from the top of the screen, matching the 72px sticky header
 const TRAIL = 0.17; // the trail ends where the order was this share of the journey ago
 const ease = (t: number) => (t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2);
 

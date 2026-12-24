@@ -125,7 +125,7 @@ export default function Home() {
         {/* OUR WORK: directly follows the hero so on wide screens the Möbius morphs straight into the horizontal project showcase */}
         {projects.length ? <Work projects={projects} /> : null}
 
-        <div className="relative z-[20] bg-bg">
+        <div className="relative z-[20] overflow-x-clip bg-bg">
           <RibbonLine>
             <TryIt />
           </RibbonLine>

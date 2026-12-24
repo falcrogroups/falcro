@@ -60,10 +60,7 @@ export function Sign({ id, name, kind }: { id: BusinessId; name: string; kind: s
 
   return (
     <div className="relative w-full">
-      <div
-        aria-hidden="true"
-        className="@container relative aspect-[16/9] w-full select-none"
-      >
+      <div className="@container relative aspect-[16/9] w-full select-none">
         <motion.div
           key={`facade-${id}`}
           initial={from}
@@ -81,8 +78,9 @@ export function Sign({ id, name, kind }: { id: BusinessId; name: string; kind: s
             className="block size-full object-contain"
           />
 
-          {/* Live business name mounted dead-center onto the building's real obsidian-and-brass signboard */}
+          {/* Live business name mounted dead-center onto the building's real obsidian-and-brass signboard (decorative; exposed cleanly via the plaque below on mobile) */}
           <div
+            aria-hidden="true"
             className={cn(
               "pointer-events-none absolute flex items-center justify-center overflow-hidden px-[1%]",
               box.mounted &&
@@ -105,42 +103,21 @@ export function Sign({ id, name, kind }: { id: BusinessId; name: string; kind: s
         </motion.div>
       </div>
 
+      {/* Mobile brass-trimmed nameplate plaque so the live business name stays unmistakable on small screens */}
+      <div className="mt-2 flex justify-center sm:hidden">
+        <span className="inline-flex max-w-full items-center truncate rounded-[4px] border border-[#c68b40]/85 bg-[#252422] px-3.5 py-1.5 font-display text-[0.8125rem] leading-none font-semibold tracking-[0.09em] text-[#f2d6a0] uppercase shadow-[inset_0_1px_0_rgb(255_244_214/0.14),0_2px_6px_rgb(22_24_27/0.22)]">
+          {displayName}
+        </span>
+      </div>
+
       {/* Subtle architectural status line tucked directly under the stone plinth */}
-      <div aria-hidden="true" className="mt-1 flex items-center justify-center gap-3">
-        <span className="h-px w-8 bg-line-strong" />
-        <span className="font-mono text-[0.68rem] font-medium tracking-[0.14em] text-champagne-ink uppercase">
+      <div className="mt-2 flex items-center justify-center gap-3 sm:mt-1">
+        <span aria-hidden="true" className="h-px w-8 bg-line-strong" />
+        <span className="font-sans text-[0.74rem] font-medium tracking-[0.08em] text-champagne-ink uppercase">
           {kind}
         </span>
-        <span className="h-px w-8 bg-line-strong" />
+        <span aria-hidden="true" className="h-px w-8 bg-line-strong" />
       </div>
-    </div>
-  );
-}
-
-/* Stage 2 storefront hero banner: dedicated full-bleed ground-floor crop (960x280 WebP) — zero blank signboard,
-   zero empty beige margins, full awnings/tables/steps/doors visible on every building. */
-export function Banner({ id }: { id: BusinessId }) {
-  return (
-    <div
-      aria-hidden="true"
-      className="relative z-10 aspect-[960/280] w-full overflow-hidden border-b border-line bg-[#efe5d4]"
-    >
-      <img
-        src={`/try-it/${id}-banner.webp`}
-        alt=""
-        width={960}
-        height={280}
-        loading="lazy"
-        decoding="async"
-        className="block size-full object-cover object-bottom transition-transform duration-500 ease-out-quart group-hover:scale-[1.02]"
-      />
-      <div
-        className="pointer-events-none absolute inset-0"
-        style={{
-          background:
-            "linear-gradient(180deg, rgb(22 24 27 / 0.02) 0%, transparent 55%, rgb(22 24 27 / 0.1) 100%)",
-        }}
-      />
     </div>
   );
 }

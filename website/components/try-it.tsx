@@ -101,7 +101,7 @@ export default function TryIt() {
     const keep = () => {
       if (document.activeElement !== field.current || !field.current || !sign.current) return;
       const { top, bottom } = clearArea();
-      const hidden = sign.current.getBoundingClientRect().bottom + 12 - Math.min(bottom, screen.offsetTop + screen.height);
+      const hidden = sign.current.getBoundingClientRect().top + Math.min(sign.current.getBoundingClientRect().height * 0.7, 220) - Math.min(bottom, screen.offsetTop + screen.height);
       const room = field.current.getBoundingClientRect().top - top - 4;
       if (hidden > 0 && room > 0) window.scrollBy({ top: Math.min(hidden, room), behavior: "instant" });
     };
@@ -152,13 +152,7 @@ export default function TryIt() {
         <div className="relative">
           <RibbonMark line="a" className="-top-6 -left-2.5 sm:-left-6 lg:-left-7" />
           <div className="grid gap-8 lg:grid-cols-12 lg:items-center lg:gap-10">
-            <div className="lg:col-span-5">
-              <div className="mb-4 flex items-center gap-2.5">
-                <span aria-hidden="true" className="h-px w-7 bg-champagne" />
-                <span className="font-mono text-[0.72rem] font-medium tracking-[0.14em] text-champagne-ink uppercase">
-                  Live Example
-                </span>
-              </div>
+            <div className="min-w-0 lg:col-span-5">
               <h2 id="try-h" className="max-w-[15.5ch] text-[clamp(2rem,4vw,3.25rem)] leading-[1.05] tracking-[-0.032em] text-ink">
                 See what your business could look like online.
               </h2>
@@ -224,22 +218,22 @@ export default function TryIt() {
               ) : null}
             </div>
 
-            <div className="lg:col-span-7">
+            <div className="min-w-0 lg:col-span-7">
               <div ref={sign}>
                 <Sign id={b.id} name={name} kind={b.kind} />
               </div>
               {opened ? null : (
-                <Button size="lg" onClick={openAll} aria-expanded={false} className="try-cta-bevel mt-5 w-full cursor-pointer sm:hidden">
+                <Button variant="secondary" size="lg" onClick={openAll} aria-expanded={false} className="mt-5 w-full cursor-pointer border-line-strong bg-raised hover:border-ink/50 hover:bg-raised sm:hidden">
                   Try the live example
                   <ArrowDown className="size-4" strokeWidth={1.75} aria-hidden />
                 </Button>
               )}
-              <div ref={opener} tabIndex={-1} className={cn("outline-none", rest)}>
-                <fieldset className="mt-4">
-                  <legend className="font-mono text-[0.68rem] font-medium tracking-[0.12em] text-slate uppercase">
+              <div ref={opener} tabIndex={-1} className={cn("min-w-0 outline-none", rest)}>
+                <fieldset className="mt-4 min-w-0">
+                  <legend className="font-sans text-[0.75rem] font-medium tracking-[0.06em] text-slate uppercase">
                     Show me a
                   </legend>
-                  <div className="mt-1.5 flex items-center gap-1 overflow-x-auto border-b border-line-strong pb-px [scrollbar-width:none] sm:flex-wrap sm:overflow-visible [&::-webkit-scrollbar]:hidden">
+                  <div className="mt-1.5 flex flex-wrap items-center gap-x-0.5 gap-y-0.5 border-b border-line-strong pb-px sm:gap-1">
                     {businesses.map((x) => {
                       const active = x.id === b.id;
                       return (
@@ -254,7 +248,7 @@ export default function TryIt() {
                           />
                           <span
                             className={cn(
-                              "relative inline-flex min-h-11 items-center px-3.5 text-[0.92rem] whitespace-nowrap transition-colors peer-focus-visible:outline-2 peer-focus-visible:-outline-offset-2 peer-focus-visible:outline-ink sm:px-4",
+                              "relative inline-flex min-h-11 items-center px-2 text-[0.875rem] whitespace-nowrap transition-colors peer-focus-visible:outline-2 peer-focus-visible:-outline-offset-2 peer-focus-visible:outline-ink sm:px-4 sm:text-[0.92rem]",
                               active ? "font-semibold text-ink" : "font-medium text-ink-soft hover:text-ink",
                             )}
                           >

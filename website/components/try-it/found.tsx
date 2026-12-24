@@ -54,7 +54,7 @@ export default function Found({ b, name }: { b: Business; name: string }) {
             <div className="flex min-w-0 flex-col justify-between rounded-[10px] border border-line-strong bg-raised p-4 shadow-[0_1px_2px_rgb(22_24_27/0.04),0_14px_28px_-20px_rgb(60_40_10/0.2)] sm:p-5">
               <div className="min-w-0">
                 <div className="flex items-center justify-between gap-3 pb-3">
-                  <span className="font-mono text-[0.68rem] tracking-[0.12em] text-champagne-ink uppercase">
+                  <span className="font-sans text-[0.72rem] font-medium tracking-[0.07em] text-champagne-ink uppercase">
                     Local Search Listing
                   </span>
                   <span className="size-1.5 rounded-full bg-champagne" />
@@ -67,16 +67,8 @@ export default function Found({ b, name }: { b: Business; name: string }) {
 
                 <div className="mt-3.5 min-w-0 rounded-[6px] border border-line bg-surface/50 p-4">
                   <div className="flex items-start gap-3.5">
-                    <div className="flex size-16 shrink-0 items-center justify-center overflow-hidden rounded-[6px] border border-line-strong bg-bg">
-                      <img
-                        src={`/try-it/${b.id}.webp`}
-                        alt=""
-                        width={1280}
-                        height={720}
-                        loading="lazy"
-                        decoding="async"
-                        className="block size-full object-contain p-0.5"
-                      />
+                    <div className="flex size-16 shrink-0 items-center justify-center rounded-[6px] border border-line-strong bg-bg">
+                      <Motif id={b.id} />
                     </div>
                     <div className="min-w-0 flex-1">
                       <p className="font-display text-[17px] leading-snug font-bold tracking-[-0.015em] [overflow-wrap:anywhere] text-ink">
@@ -88,15 +80,15 @@ export default function Found({ b, name }: { b: Business; name: string }) {
                   </div>
 
                   <div className="mt-4 flex flex-wrap gap-2 border-t border-line pt-3.5">
-                    <span className="try-cta-bevel inline-flex items-center gap-1.5 rounded-[6px] bg-champagne px-3.5 py-1.5 text-[13px] font-medium text-ink">
-                      <Phone className="size-3.5" strokeWidth={1.9} />
+                    <span className="inline-flex items-center gap-1.5 rounded-[6px] border border-champagne/60 bg-champagne-wash/80 px-3 py-1.5 text-[12.5px] font-medium text-ink">
+                      <Phone className="size-3.5 text-champagne-ink" strokeWidth={1.9} />
                       Call
                     </span>
-                    <span className="inline-flex items-center gap-1.5 rounded-[6px] border border-line-strong bg-raised px-3.5 py-1.5 text-[13px] font-medium text-ink">
+                    <span className="inline-flex items-center gap-1.5 rounded-[6px] border border-line bg-surface/65 px-3 py-1.5 text-[12.5px] font-medium text-ink-soft">
                       <Navigation className="size-3.5 text-champagne-ink" strokeWidth={1.85} />
                       Directions
                     </span>
-                    <span className="inline-flex items-center gap-1.5 rounded-[6px] border border-line-strong bg-raised px-3.5 py-1.5 text-[13px] font-medium text-ink">
+                    <span className="inline-flex items-center gap-1.5 rounded-[6px] border border-line bg-surface/65 px-3 py-1.5 text-[12.5px] font-medium text-ink-soft">
                       <Globe className="size-3.5 text-champagne-ink" strokeWidth={1.85} />
                       Website
                     </span>
@@ -117,7 +109,7 @@ export default function Found({ b, name }: { b: Business; name: string }) {
                   <circle cx="201" cy="52" r="9.5" fill="#16181b" stroke="#e8bc76" strokeWidth="1.5" />
                   <circle cx="201" cy="52" r="3" fill="#e8bc76" />
                 </svg>
-                <span className="relative inline-flex items-center gap-1.5 rounded-[4px] border border-line-strong bg-raised/95 px-2 py-0.5 font-mono text-[0.65rem] tracking-[0.06em] text-slate uppercase">
+                <span className="relative inline-flex items-center gap-1.5 rounded-[4px] border border-line-strong bg-raised/95 px-2 py-0.5 font-sans text-[0.6875rem] font-medium tracking-[0.04em] text-slate uppercase">
                   <MapPin className="size-3 text-champagne-ink" strokeWidth={2} />
                   Illustrative local listing preview
                 </span>
@@ -137,7 +129,7 @@ export default function Found({ b, name }: { b: Business; name: string }) {
                   <span className="grid size-10 shrink-0 place-items-center rounded-full border border-[#d8a254]/65 bg-[#16181b]/80 font-display text-[13.5px] font-bold tracking-[0.04em] text-[#e8bc76]">
                     {monogram}
                   </span>
-                  <span className="font-mono text-[0.68rem] tracking-[0.14em] text-[#e8bc76] uppercase">
+                  <span className="font-sans text-[0.72rem] font-medium tracking-[0.08em] text-[#e8bc76] uppercase">
                     Visiting card
                   </span>
                 </div>
@@ -157,7 +149,7 @@ export default function Found({ b, name }: { b: Business; name: string }) {
                   </span>
                   <div className="min-w-0 flex-1">
                     <p className="truncate font-display text-[13.5px] font-bold tracking-[-0.01em] text-ink">{name}</p>
-                    <p className="font-mono text-[0.64rem] tracking-[0.08em] text-slate uppercase">Social post</p>
+                    <p className="font-sans text-[0.6875rem] font-medium tracking-[0.05em] text-slate uppercase">Social post</p>
                   </div>
                   <div className="flex shrink-0 items-center gap-1">
                     {["#16181b", "#c68b40", "#f3e6cf"].map((c) => (
@@ -186,10 +178,10 @@ export default function Found({ b, name }: { b: Business; name: string }) {
                     }}
                   />
                   <div className="relative z-10 flex items-center justify-between gap-2">
-                    <span className="rounded-[3px] border border-[#e8bc76]/55 bg-[#16181b]/65 px-2 py-0.5 font-mono text-[0.63rem] font-medium tracking-[0.12em] text-[#f2d6a0] uppercase">
+                    <span className="shrink-0 rounded-[3px] border border-[#e8bc76]/55 bg-[#16181b]/70 px-2 py-0.5 font-sans text-[0.6875rem] font-semibold tracking-[0.06em] text-[#f2d6a0] uppercase">
                       {postMeta.tag}
                     </span>
-                    <span className="font-mono text-[0.63rem] tracking-[0.1em] text-[#f7f1e6]/85 uppercase">
+                    <span className="min-w-0 truncate rounded-[3px] bg-[#16181b]/60 px-2 py-0.5 text-right font-sans text-[0.6875rem] font-medium tracking-[0.05em] text-[#f7f1e6]/90 uppercase">
                       {name}
                     </span>
                   </div>
@@ -198,9 +190,9 @@ export default function Found({ b, name }: { b: Business; name: string }) {
                     <p className="max-w-[18ch] font-display text-[1.28rem] leading-[1.12] font-bold tracking-[-0.02em] text-[#f7f1e6] [text-shadow:0_1px_8px_rgb(0_0_0/0.35)]">
                       {b.post}
                     </p>
-                    <span className="inline-flex shrink-0 items-center gap-1 rounded-[4px] bg-[#c68b40] px-2.5 py-1 text-[0.72rem] font-semibold text-[#16181b]">
+                    <span className="inline-flex shrink-0 items-center gap-1 rounded-[4px] border border-[#e8bc76]/60 bg-[#16181b]/75 px-2.5 py-1 text-[0.72rem] font-medium text-[#f2d6a0]">
                       {postMeta.cta}
-                      <ArrowUpRight className="size-3" strokeWidth={2.2} />
+                      <ArrowUpRight className="size-3" strokeWidth={2} />
                     </span>
                   </div>
                 </div>

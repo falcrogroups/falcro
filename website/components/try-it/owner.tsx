@@ -49,7 +49,7 @@ export default function Owner({
             <p className="min-w-0 truncate font-display text-[13.5px] font-semibold tracking-[0.015em] text-[#f7f1e6]">
               {name}
             </p>
-            <span className="inline-flex shrink-0 items-center gap-1.5 font-mono text-[0.64rem] tracking-[0.12em] text-[#e8bc76] uppercase">
+            <span className="inline-flex shrink-0 items-center gap-1.5 font-sans text-[0.7rem] font-medium tracking-[0.06em] text-[#e8bc76] uppercase">
               <span aria-hidden="true" className="size-1.5 rounded-full bg-[#e8bc76]" />
               Owner console
             </span>
@@ -57,7 +57,7 @@ export default function Owner({
 
           <div className="flex min-w-0 flex-1 flex-col gap-4 p-4 sm:p-5">
             {/* Dual live metric tiles (100% real state, zero invented metrics) */}
-            <div className="grid grid-cols-[1.4fr_0.6fr] gap-2.5">
+            <div className="grid grid-cols-[minmax(0,1fr)_auto] gap-2.5">
               <div
                 className={cn(
                   "relative flex items-center justify-between gap-3 overflow-hidden rounded-[6px] border px-3.5 py-3 transition-[background-color,border-color] duration-300",
@@ -92,9 +92,9 @@ export default function Owner({
                 </span>
               </div>
 
-              <div className="flex flex-col justify-center rounded-[6px] border border-line bg-surface/45 px-3 py-2.5">
-                <span className="font-mono text-[0.62rem] tracking-[0.1em] text-slate uppercase">
-                  Active
+              <div className="flex min-w-[88px] flex-col justify-center rounded-[6px] border border-line bg-surface/45 px-3 py-2.5">
+                <span className="font-sans text-[0.7rem] font-medium tracking-[0.05em] text-slate uppercase whitespace-nowrap">
+                  In queue
                 </span>
                 <span className="mt-0.5 font-display text-[1.25rem] leading-none font-bold text-ink tabular">
                   {rows.length}
@@ -102,20 +102,20 @@ export default function Owner({
               </div>
             </div>
 
-            {/* Orders / appointments ledger (fixed 4-row space so nothing jumps) */}
+            {/* Orders / appointments ledger (fixed 4-row space so nothing jumps, flush hairline ledger avoids nested card borders) */}
             <div className="min-w-0">
               <div className="mb-2 flex items-center justify-between gap-3">
                 <h4 id="try-order-to" className="font-display text-[15.5px] font-bold tracking-[-0.01em] text-ink">
                   {b.ownerTitle}
                 </h4>
-                <span className="font-mono text-[0.64rem] tracking-[0.12em] text-slate uppercase">
+                <span className="font-sans text-[0.7rem] font-medium tracking-[0.06em] text-slate uppercase">
                   Live queue
                 </span>
               </div>
 
               <ul
                 id="try-owner-list"
-                className="grid min-h-[244px] grid-rows-4 divide-y divide-line overflow-hidden rounded-[6px] border border-line-strong bg-raised"
+                className="-mx-4 grid min-h-[244px] grid-rows-4 divide-y divide-line border-y border-line-strong bg-raised sm:-mx-5"
               >
                 {rows.map((r) => {
                   const isNew = r.who === "You" && r.state === "New";
@@ -151,7 +151,7 @@ export default function Owner({
                         <span
                           aria-hidden="true"
                           className={cn(
-                            "grid size-7 shrink-0 place-items-center rounded-full border font-mono text-[0.65rem] font-semibold",
+                            "grid size-7 shrink-0 place-items-center rounded-full border font-sans text-[0.7rem] font-semibold",
                             isNew
                               ? "border-champagne bg-champagne text-ink"
                               : "border-line-strong bg-surface text-ink",
@@ -166,7 +166,7 @@ export default function Owner({
                       </span>
                       <span
                         className={cn(
-                          "relative shrink-0 rounded-[4px] px-2 py-0.5 font-mono text-[0.68rem] tracking-[0.04em]",
+                          "relative shrink-0 rounded-[4px] px-2 py-0.5 font-mono text-[0.7rem] tracking-[0.04em]",
                           isNew
                             ? "bg-champagne font-semibold text-ink"
                             : "border border-line-strong bg-surface/75 text-ink-soft",
@@ -204,7 +204,7 @@ export default function Owner({
                     Example answers
                   </span>
                 </div>
-                <span className="font-mono text-[0.64rem] tracking-[0.12em] text-slate uppercase">
+                <span className="font-sans text-[0.7rem] font-medium tracking-[0.06em] text-slate uppercase">
                   Assistant
                 </span>
               </div>
@@ -222,7 +222,7 @@ export default function Owner({
                       aria-pressed={active}
                       onClick={() => onAsk(i)}
                       className={cn(
-                        "relative min-h-10 cursor-pointer rounded-[6px] border px-3 py-2 text-left text-[13px] leading-snug transition focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink",
+                        "relative min-h-11 cursor-pointer rounded-[6px] border px-3 py-2 text-left text-[13px] leading-snug transition focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink",
                         active
                           ? "border-champagne font-medium text-ink"
                           : "border-line-strong bg-bg/65 text-ink-soft hover:border-champagne/70 hover:text-ink",
