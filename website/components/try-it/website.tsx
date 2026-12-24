@@ -2,21 +2,29 @@
 
 import { useEffect, useRef } from "react";
 import { ArrowDown, ArrowRight, Check, Lock } from "lucide-react";
-import { initials, type Business } from "@/lib/demo";
+import { initials, type Business, type BusinessId } from "@/lib/demo";
 import { cn } from "@/lib/utils";
-import Spotlight from "../spotlight";
-import { Banner, ItemArt } from "./business-art";
+import { ItemArt } from "./business-art";
 import { SampleNote, StageHead } from "./stage-head";
 
 /*
-  Stage 2 ("Convert visitors"): Warm Ivory boutique storefront tied to Falcro's Websites & Apps services.
-  Pairs the cropped architectural facade hero with bespoke miniature item thumbnails so every row feels rich & real.
-  The last two rows never change height; #try-order-from marks where the travelling OrderDot departs.
+  Stage 2 ("Convert visitors"): finished boutique storefront website tied to Falcro's Websites & Apps services.
+  Instead of pasting a cropped door strip above plain text, the full-bleed building facade serves AS the website's
+  real hero banner with mini navigation, live status pill, live business name, and tagline overlaid cleanly.
+  Removed redundant nested Spotlight layer for crisp 60fps scrolling.
 */
 
 const DOUBLE_CLICK = 500; // ms
 const MAIN_BUTTON =
   "try-cta-bevel h-[54px] w-full cursor-pointer items-center justify-center gap-2 rounded-[6px] bg-champagne px-4 text-[14.5px] font-medium tracking-[0.005em] text-ink transition-[background-color,box-shadow,transform] hover:bg-champagne-hover active:scale-[0.99] focus-visible:outline-2 focus-visible:outline-offset-3 focus-visible:outline-ink";
+
+const MINI_NAV: Record<BusinessId, string[]> = {
+  shop: ["Shop", "About", "Visit"],
+  clinic: ["Services", "Hours", "Book"],
+  restaurant: ["Menu", "Tables", "Order"],
+  school: ["Campus", "Admissions", "Visit"],
+  factory: ["Products", "Capacity", "Quote"],
+};
 
 export default function Website({
   b,
@@ -34,7 +42,7 @@ export default function Website({
   name: string;
   item: number;
   sent: boolean;
-  waiting: boolean; // sent, but the owner's list is not in sight yet
+  waiting: boolean;
   arrived: boolean;
   onItem: (i: number) => void;
   onSend: () => void;
@@ -63,12 +71,10 @@ export default function Website({
     onSend();
   };
 
-  // new buttons take the order button's place, so the second half of a double click must not press them
   const tooSoon = () => performance.now() - sentAt.current < DOUBLE_CLICK;
 
   const handleSee = () => {
     if (tooSoon()) return;
-    // this button goes once the order sets off, so keep the keyboard's place beside it
     confirmRef.current?.focus({ preventScroll: true });
     onSee();
   };
@@ -80,6 +86,7 @@ export default function Website({
   };
 
   const selected = b.items[item] ?? b.items[0];
+  const navLinks = MINI_NAV[b.id];
 
   return (
     <article className="flex min-w-0 flex-col">
@@ -89,9 +96,9 @@ export default function Website({
 
       <figure className="mt-4 flex min-w-0 flex-1 flex-col justify-between">
         <SampleNote tone="editorial">{b.words.caption}</SampleNote>
-        <Spotlight className="group flex min-w-0 flex-1 flex-col overflow-hidden rounded-[10px] border border-line-strong bg-raised shadow-[0_1px_2px_rgb(22_24_27/0.04),0_22px_44px_-24px_rgb(60_40_10/0.26)]">
+        <div className="flex min-w-0 flex-1 flex-col overflow-hidden rounded-[10px] border border-line-strong bg-raised shadow-[0_1px_2px_rgb(22_24_27/0.04),0_18px_36px_-22px_rgb(60_40_10/0.24)]">
           {/* Browser chrome showing the business name only — never a fabricated domain */}
-          <div className="relative z-10 flex min-w-0 items-center justify-between gap-2.5 border-b border-line bg-surface/90 px-3.5 py-2.5">
+          <div className="flex min-h-[46px] min-w-0 items-center justify-between gap-2.5 border-b border-line bg-surface/90 px-3.5 py-2.5">
             <div aria-hidden="true" className="flex shrink-0 items-center gap-1.5">
               {[0, 1, 2].map((dot) => (
                 <span key={dot} className="size-2 rounded-full bg-line-strong" />
@@ -106,90 +113,118 @@ export default function Website({
             </span>
           </div>
 
-          <Banner id={b.id} />
+          {/* Complete designed website hero with mini nav, live monogram, status & headline over the building facade */}
+          <div
+            aria-hidden="true"
+            className="relative flex min-h-[178px] w-full flex-col justify-between overflow-hidden border-b border-line bg-[#16181b] p-4 text-[#f7f1e6] sm:min-h-[188px] sm:p-5"
+          >
+            <img
+              src={`/try-it/${b.id}-banner.webp`}
+              alt=""
+              width={960}
+              height={280}
+              loading="lazy"
+              decoding="async"
+              className="absolute inset-0 size-full object-cover object-bottom"
+            />
+            <div
+              className="pointer-events-none absolute inset-0"
+              style={{
+                background:
+                  "linear-gradient(180deg, rgb(22 24 27 / 0.56) 0%, rgb(22 24 27 / 0.28) 42%, rgb(22 24 27 / 0.86) 100%)",
+              }}
+            />
 
-          <div className="relative z-10 flex min-w-0 flex-1 flex-col gap-4 p-4 sm:p-5">
-            <div className="flex min-w-0 flex-1 flex-col">
-              <div className="flex min-w-0 items-start gap-3 border-b border-line pb-3.5">
-                <span
-                  aria-hidden="true"
-                  className="grid size-10 shrink-0 place-items-center rounded-[6px] border border-champagne/45 bg-ink font-display text-[13px] font-bold text-[#e8bc76]"
-                >
+            {/* Mini storefront navigation bar */}
+            <div className="relative z-10 flex items-center justify-between gap-3">
+              <span className="inline-flex items-center gap-2">
+                <span className="grid size-7 shrink-0 place-items-center rounded-[5px] border border-[#e8bc76]/55 bg-[#16181b]/75 font-display text-[11px] font-bold text-[#f2d6a0]">
                   {monogram}
                 </span>
-                <div className="min-w-0 flex-1">
-                  <p className="font-display text-[17px] leading-snug font-bold tracking-[-0.015em] [overflow-wrap:anywhere] text-ink">
-                    {name}
-                  </p>
-                  <p className="mt-0.5 text-[13.5px] leading-snug text-ink-soft">{b.tagline}</p>
-                </div>
-              </div>
+                <span className="font-mono text-[0.62rem] tracking-[0.12em] text-[#f2d6a0] uppercase">
+                  {b.kind}
+                </span>
+              </span>
+              <span className="hidden items-center gap-3 text-[0.72rem] text-[#f7f1e6]/85 sm:inline-flex">
+                {navLinks.map((label) => (
+                  <span key={label}>{label}</span>
+                ))}
+              </span>
+            </div>
 
-              {/* Selectable storefront items with bespoke miniature thumbnails */}
-              <fieldset className="mt-3.5 flex min-w-0 flex-1 flex-col">
-                <legend className="sr-only">Choose one</legend>
-                <p
-                  aria-hidden="true"
-                  className="mb-2.5 font-mono text-[0.68rem] font-medium tracking-[0.12em] text-slate uppercase"
-                >
-                  Choose one
-                </p>
-                <div className="grid min-w-0 flex-1 gap-2">
-                  {b.items.map((it, i) => {
-                    const checked = item === i;
-                    return (
-                      <label key={it.name} className={cn("grid min-w-0", sent ? "cursor-default" : "cursor-pointer")}>
-                        <input
-                          type="radio"
-                          name="try-website-item"
-                          value={i}
-                          checked={checked}
-                          disabled={sent}
-                          onChange={() => onItem(i)}
-                          className="peer sr-only"
-                        />
-                        <span
-                          className={cn(
-                            "flex min-h-[60px] items-center justify-between gap-3 rounded-[6px] border px-3 py-2.5 transition-[background-color,border-color,box-shadow]",
-                            "peer-focus-visible:outline-2 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-ink",
-                            checked
-                              ? "border-champagne bg-champagne-wash/75 font-medium text-ink shadow-[inset_0_1px_0_rgb(255_255_255/0.55)]"
-                              : "border-line bg-bg/65 text-ink hover:border-line-strong hover:bg-champagne-wash/30",
-                            sent && !checked && "opacity-55",
-                          )}
-                        >
-                          <span className="flex min-w-0 items-center gap-3">
-                            <ItemArt id={b.id} index={i} active={checked} />
-                            <span className="min-w-0">
-                              <span className="block truncate text-[14.5px] leading-snug">{it.name}</span>
-                              <span className="block font-mono text-[0.64rem] tracking-[0.08em] text-slate uppercase tabular">
-                                Option 0{i + 1}
-                              </span>
-                            </span>
-                          </span>
-                          <span className="flex shrink-0 items-center gap-2.5">
-                            {it.price ? (
-                              <span className="font-mono text-[13.5px] font-medium text-ink tabular">
-                                {it.price}
-                              </span>
-                            ) : null}
-                            <span
-                              aria-hidden="true"
-                              className={cn(
-                                "grid size-4 shrink-0 place-items-center rounded-full border transition",
-                                checked ? "border-champagne bg-champagne" : "border-line-strong bg-raised",
-                              )}
-                            >
-                              {checked ? <span className="size-1.5 rounded-full bg-ink" /> : null}
+            {/* Live website hero headline + tagline */}
+            <div className="relative z-10 mt-10 min-w-0">
+              <p className="font-display text-[1.25rem] leading-tight font-bold tracking-[-0.02em] [overflow-wrap:anywhere] text-[#f7f1e6] sm:text-[1.35rem]">
+                {name}
+              </p>
+              <p className="mt-1 text-[13px] leading-snug text-[#e6dac4]">{b.tagline}</p>
+            </div>
+          </div>
+
+          <div className="flex min-w-0 flex-1 flex-col gap-4 p-4 sm:p-5">
+            <fieldset className="flex min-w-0 flex-1 flex-col">
+              <legend className="sr-only">Choose one</legend>
+              <p
+                aria-hidden="true"
+                className="mb-2.5 font-mono text-[0.68rem] font-medium tracking-[0.12em] text-slate uppercase"
+              >
+                Choose one
+              </p>
+              <div className="grid min-w-0 flex-1 gap-2">
+                {b.items.map((it, i) => {
+                  const checked = item === i;
+                  return (
+                    <label key={it.name} className={cn("grid min-w-0", sent ? "cursor-default" : "cursor-pointer")}>
+                      <input
+                        type="radio"
+                        name="try-website-item"
+                        value={i}
+                        checked={checked}
+                        disabled={sent}
+                        onChange={() => onItem(i)}
+                        className="peer sr-only"
+                      />
+                      <span
+                        className={cn(
+                          "flex min-h-[60px] items-center justify-between gap-3 rounded-[6px] border px-3 py-2.5 transition-[background-color,border-color]",
+                          "peer-focus-visible:outline-2 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-ink",
+                          checked
+                            ? "border-champagne bg-champagne-wash/75 font-medium text-ink"
+                            : "border-line bg-bg/65 text-ink hover:border-line-strong hover:bg-champagne-wash/30",
+                          sent && !checked && "opacity-55",
+                        )}
+                      >
+                        <span className="flex min-w-0 items-center gap-3">
+                          <ItemArt id={b.id} index={i} active={checked} />
+                          <span className="min-w-0">
+                            <span className="block truncate text-[14.5px] leading-snug">{it.name}</span>
+                            <span className="block font-mono text-[0.64rem] tracking-[0.08em] text-slate uppercase tabular">
+                              Option 0{i + 1}
                             </span>
                           </span>
                         </span>
-                      </label>
-                    );
-                  })}
-                </div>
-              </fieldset>
-            </div>
+                        <span className="flex shrink-0 items-center gap-2.5">
+                          {it.price ? (
+                            <span className="font-mono text-[13.5px] font-medium text-ink tabular">
+                              {it.price}
+                            </span>
+                          ) : null}
+                          <span
+                            aria-hidden="true"
+                            className={cn(
+                              "grid size-4 shrink-0 place-items-center rounded-full border transition-[background-color,border-color]",
+                              checked ? "border-champagne bg-champagne" : "border-line-strong bg-raised",
+                            )}
+                          >
+                            {checked ? <span className="size-1.5 rounded-full bg-ink" /> : null}
+                          </span>
+                        </span>
+                      </span>
+                    </label>
+                  );
+                })}
+              </div>
+            </fieldset>
 
             <div className="grid min-w-0 grid-cols-[minmax(0,1fr)] gap-2.5 pt-1">
               {!sent ? (
@@ -252,7 +287,7 @@ export default function Website({
               )}
             </div>
           </div>
-        </Spotlight>
+        </div>
       </figure>
     </article>
   );

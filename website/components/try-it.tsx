@@ -4,7 +4,7 @@ import { useEffect, useReducer, useRef, useState } from "react";
 import { flushSync } from "react-dom";
 import gsap from "gsap";
 import { motion } from "motion/react";
-import { ArrowDown, ArrowRight } from "lucide-react";
+import { ArrowDown } from "lucide-react";
 import { services } from "@/lib/content";
 import { businesses, businessOf, counterOf, demoReducer, initialDemo, NAME_MAX, rowsOf, shownName, typedName } from "@/lib/demo";
 import { scrollToId, scrollToY } from "@/lib/scroll";
@@ -17,6 +17,7 @@ import { Sign } from "./try-it/business-art";
 import Found from "./try-it/found";
 import OrderDot from "./try-it/order-dot";
 import Owner from "./try-it/owner";
+import ServiceChain from "./try-it/service-chain";
 import Website from "./try-it/website";
 import { Button } from "./ui/button";
 import { PILL } from "@/lib/motion";
@@ -139,17 +140,10 @@ export default function TryIt() {
     if (byKeyboard) document.querySelector<HTMLElement>("#quote input")?.focus({ preventScroll: true });
   };
 
-  // Preload all 5 facade & banner WebP pairs cleanly after mount so tab switching is instant with zero flash
-  useEffect(() => {
-    businesses.forEach((item) => {
-      const full = new window.Image();
-      full.src = `/try-it/${item.id}.webp`;
-      const banner = new window.Image();
-      banner.src = `/try-it/${item.id}-banner.webp`;
-    });
-  }, []);
-
-  const handoffChoices = [...services.map((s) => ({ id: s.id, name: s.name })), { id: "not-sure", name: "Not sure yet" }];
+  const handoffChoices = [...services.map((s) => ({ id: s.id, name: s.name })), { id: "not-sure", name: "Not sure yet" }].map((c) => ({
+    ...c,
+    note: serviceNotes[c.id] ?? "",
+  }));
 
   return (
     <section id="try" aria-labelledby="try-h" className="relative pt-20 pb-14 sm:pt-24">
@@ -290,10 +284,10 @@ export default function TryIt() {
 
           <div ref={stages} id="try-stages" className={cn("relative mt-12 sm:mt-14", rest)}>
             <Found b={b} name={name} />
-            <div aria-hidden="true" className="relative h-7">
+            <div aria-hidden="true" className="relative h-9">
               <RibbonMark line="a" className="bottom-0 -left-2.5 sm:-left-6 lg:-left-7" />
             </div>
-            <div className="relative mt-10 grid gap-14 lg:grid-cols-2 lg:gap-20">
+            <div className="relative mt-11 grid gap-14 lg:grid-cols-2 lg:gap-20">
               <RibbonMark line="a" className="top-0 -left-2.5 sm:-left-6 lg:left-1/2" />
               <RibbonMark line="a" id="try-order-rail" className="bottom-0 -left-2.5 sm:-left-6 lg:left-1/2" />
               <Website
@@ -326,62 +320,12 @@ export default function TryIt() {
             {state.phase === "arrived" ? `New in ${b.ownerTitle}: ${b.items[state.item].name}. It is first in the list. ${b.counter.label}: ${counterOf(state)}.` : null}
           </p>
 
-          {/* Refined warm-sand/ivory 2×3 architectural handoff band — harmonious with the cream page */}
-          <div className={cn("relative mt-14 overflow-hidden rounded-[10px] border border-line-strong bg-surface/85 p-6 text-ink shadow-[0_1px_2px_rgb(22_24_27/0.04),0_20px_40px_-24px_rgb(60_40_10/0.2)] sm:p-10 lg:p-12", rest)}>
-            <RibbonMark line="a" className="top-0 -left-2.5 sm:-left-6 lg:left-1/2" />
-            <span aria-hidden="true" className="pointer-events-none absolute top-3 left-3 h-3 w-3 border-t border-l border-champagne/55" />
-            <span aria-hidden="true" className="pointer-events-none absolute right-3 bottom-3 h-3 w-3 border-r border-b border-champagne/55" />
-
-            <div className="relative z-10 grid gap-8 lg:grid-cols-[0.8fr_1.2fr] lg:items-center lg:gap-12">
-              <div className="min-w-0">
-                <div className="mb-3 flex items-center gap-2.5">
-                  <span aria-hidden="true" className="h-px w-6 bg-champagne" />
-                  <span className="font-mono text-[0.68rem] font-medium tracking-[0.14em] text-champagne-ink uppercase">
-                    Falcro Groups · Next step
-                  </span>
-                </div>
-                <h3 className="text-[clamp(1.45rem,2.6vw,1.95rem)] leading-[1.15] tracking-[-0.025em] [overflow-wrap:anywhere] text-ink">
-                  What should we help {typedName(state) ? <span className="text-gold-text">{name}</span> : "you"} with first?
-                </h3>
-                <p className="mt-3 max-w-[38ch] text-[0.98rem] leading-relaxed text-ink-soft">
-                  Pick a starting point and we will pre-fill the quote form below.
-                </p>
-                <p className="mt-4 border-t border-line-strong/80 pt-3.5 text-[0.86rem] text-slate">
-                  Scope, timeline and cost in writing before work begins.
-                </p>
-              </div>
-
-              <div className="grid grid-cols-1 gap-2.5 sm:grid-cols-2 lg:grid-cols-3">
-                {handoffChoices.map((s, idx) => (
-                  <button
-                    key={s.id}
-                    type="button"
-                    onClick={(e) => chooseService(s.id, e.detail === 0)}
-                    className="group flex min-h-[90px] cursor-pointer flex-col justify-between gap-2 rounded-[6px] border border-line-strong bg-raised p-4 text-left shadow-[0_1px_2px_rgb(22_24_27/0.03)] transition-[background-color,border-color,box-shadow,transform] duration-200 ease-out-quart hover:-translate-y-0.5 hover:border-champagne hover:bg-champagne-wash/55 hover:shadow-[0_10px_20px_-14px_rgb(60_40_10/0.25)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink active:translate-y-0"
-                  >
-                    <div className="flex w-full items-center justify-between gap-2">
-                      <span className="font-mono text-[0.68rem] font-medium tracking-[0.08em] text-champagne-ink tabular">
-                        {String(idx + 1).padStart(2, "0")}
-                      </span>
-                      <ArrowRight
-                        className="size-3.5 shrink-0 text-champagne-ink transition-transform duration-200 ease-out-quart group-hover:translate-x-0.5"
-                        strokeWidth={1.85}
-                        aria-hidden="true"
-                      />
-                    </div>
-                    <div className="min-w-0">
-                      <span className="block font-display text-[0.95rem] leading-snug font-semibold text-ink">
-                        {s.name}
-                      </span>
-                      <span className="mt-0.5 block text-[0.78rem] leading-snug text-slate">
-                        {serviceNotes[s.id] ?? ""}
-                      </span>
-                    </div>
-                  </button>
-                ))}
-              </div>
-            </div>
-          </div>
+          <ServiceChain
+            choices={handoffChoices}
+            businessName={typedName(state) ? name : undefined}
+            onChoose={chooseService}
+            className={rest}
+          />
         </div>
       </div>
     </section>

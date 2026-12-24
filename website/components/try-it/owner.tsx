@@ -5,7 +5,6 @@ import { Sparkles } from "lucide-react";
 import { initials, type Business, type Row } from "@/lib/demo";
 import { useStill } from "@/lib/use-still";
 import { cn } from "@/lib/utils";
-import Spotlight from "../spotlight";
 import { SampleNote, StageHead } from "./stage-head";
 import { EASE, PILL } from "@/lib/motion";
 
@@ -44,9 +43,9 @@ export default function Owner({
         <SampleNote tone="editorial">
           The owner&apos;s own screen. The names and numbers are invented.
         </SampleNote>
-        <Spotlight className="flex min-w-0 flex-1 flex-col overflow-hidden rounded-[10px] border border-line-strong bg-raised shadow-[0_1px_2px_rgb(22_24_27/0.04),0_22px_44px_-24px_rgb(60_40_10/0.22)]">
+        <div className="flex min-w-0 flex-1 flex-col overflow-hidden rounded-[10px] border border-line-strong bg-raised shadow-[0_1px_2px_rgb(22_24_27/0.04),0_18px_36px_-22px_rgb(60_40_10/0.22)]">
           {/* Sleek single obsidian header strip — visually separates Owner Console from Customer Storefront */}
-          <div className="relative z-10 flex min-h-[46px] min-w-0 items-center justify-between gap-3 border-b border-ink bg-ink px-4 py-2.5 text-[#f7f1e6]">
+          <div className="flex min-h-[46px] min-w-0 items-center justify-between gap-3 border-b border-ink bg-ink px-4 py-2.5 text-[#f7f1e6]">
             <p className="min-w-0 truncate font-display text-[13.5px] font-semibold tracking-[0.015em] text-[#f7f1e6]">
               {name}
             </p>
@@ -56,7 +55,7 @@ export default function Owner({
             </span>
           </div>
 
-          <div className="relative z-10 flex min-w-0 flex-1 flex-col gap-4 p-4 sm:p-5">
+          <div className="flex min-w-0 flex-1 flex-col gap-4 p-4 sm:p-5">
             {/* Dual live metric tiles (100% real state, zero invented metrics) */}
             <div className="grid grid-cols-[1.4fr_0.6fr] gap-2.5">
               <div
@@ -261,7 +260,7 @@ export default function Owner({
               </div>
             </div>
           </div>
-        </Spotlight>
+        </div>
       </figure>
     </article>
   );
