@@ -88,14 +88,14 @@ export default function ServiceChain({
         >
           <defs>
             <linearGradient id="try-chain-bronze" x1="0%" y1="0%" x2="100%" y2="0%">
-              <stop offset="0%" stopColor="#d6c6a8" stopOpacity="0.35" />
-              <stop offset="10%" stopColor="#c68b40" stopOpacity="0.88" />
-              <stop offset="50%" stopColor="#8a5f24" stopOpacity="0.92" />
-              <stop offset="90%" stopColor="#c68b40" stopOpacity="0.88" />
-              <stop offset="100%" stopColor="#d6c6a8" stopOpacity="0.35" />
+              <stop offset="0%" stopColor="#cfc7b8" stopOpacity="0.35" />
+              <stop offset="10%" stopColor="#c98b3a" stopOpacity="0.88" />
+              <stop offset="50%" stopColor="#825216" stopOpacity="0.92" />
+              <stop offset="90%" stopColor="#c98b3a" stopOpacity="0.88" />
+              <stop offset="100%" stopColor="#cfc7b8" stopOpacity="0.35" />
             </linearGradient>
           </defs>
-          <path d={DESKTOP_WAVE_D} fill="none" stroke="#d6c6a8" strokeOpacity="0.34" strokeWidth="6" strokeLinecap="round" vectorEffect="non-scaling-stroke" />
+          <path d={DESKTOP_WAVE_D} fill="none" stroke="#cfc7b8" strokeOpacity="0.38" strokeWidth="6" strokeLinecap="round" vectorEffect="non-scaling-stroke" />
           <path d={DESKTOP_WAVE_D} fill="none" stroke="url(#try-chain-bronze)" strokeWidth="1.8" strokeLinecap="round" vectorEffect="non-scaling-stroke" />
         </svg>
 
@@ -169,7 +169,7 @@ export default function ServiceChain({
                       aria-hidden="true"
                       className="try-node-ring absolute inset-0 rounded-full border border-champagne"
                     />
-                    <span className="try-node-orb relative grid size-full place-items-center rounded-full border border-champagne/85 text-[#6b4717]">
+                    <span className="try-node-orb relative grid size-full place-items-center rounded-full border border-champagne/85 text-[#704612]">
                       <Icon className="size-[22px]" strokeWidth={1.7} aria-hidden="true" />
                     </span>
                     <span
@@ -205,7 +205,7 @@ export default function ServiceChain({
                 >
                   <span className="relative block size-[54px] shrink-0">
                     <span aria-hidden="true" className="try-node-ring absolute inset-0 rounded-full border border-champagne" />
-                    <span className="try-node-orb relative grid size-full place-items-center rounded-full border border-champagne/85 text-[#6b4717]">
+                    <span className="try-node-orb relative grid size-full place-items-center rounded-full border border-champagne/85 text-[#704612]">
                       <Icon className="size-5" strokeWidth={1.7} aria-hidden="true" />
                     </span>
                     <span

@@ -236,7 +236,7 @@ export default function MobiusStage() {
         const span = Math.max(24, fade.to - fade.from);
         if (Math.abs(span - lastSpan) > 0.5) {
           lastSpan = span;
-          bot.style.background = `linear-gradient(to bottom, rgb(247 241 230 / 0) 0px, #f7f1e6 ${span.toFixed(1)}px, #f7f1e6 100%)`;
+          bot.style.background = `linear-gradient(to bottom, rgb(250 248 244 / 0) 0px, #faf8f4 ${span.toFixed(1)}px, #faf8f4 100%)`;
         }
         bot.style.transform = `translate3d(0, ${Math.max(0, fade.from).toFixed(1)}px, 0)`;
         bot.style.opacity = scrimOpacity;
@@ -375,7 +375,7 @@ export default function MobiusStage() {
       <div
         ref={topFadeRef}
         className="pointer-events-none absolute inset-x-0 top-0 z-20 h-[86px] opacity-0 will-change-[opacity]"
-        style={{ background: "linear-gradient(to bottom, #f7f1e6 68px, rgb(247 241 230 / 0) 86px)" }}
+        style={{ background: "linear-gradient(to bottom, #faf8f4 68px, rgb(250 248 244 / 0) 86px)" }}
       />
       <div
         ref={botFadeRef}

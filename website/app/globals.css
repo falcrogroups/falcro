@@ -4,26 +4,34 @@
 @source "../lib";
 
 /*
-  Falcro theme: warm cream, ink and bronze gold (the reference mock, 2026-12-10). 60 · 30 · 10:
-  cream ground, near-black text, bronze gold for actions and the ribbon only.
-  Gold is never small text: use champagne-ink (4.99:1) for labels, gold-text (3.6:1) only at heading sizes.
+  Falcro theme: alabaster ivory, obsidian slate and burnished bronze gold.
+  Grounded in the falcon mark (bronze wings + gunmetal-slate tail + obsidian wordmark)
+  and refined with ui-ux-pro-max WCAG contrast guidelines. 60 · 30 · 10:
+  alabaster/stone-linen grounds, obsidian-slate text & footer anchor, burnished bronze for actions and the ribbon only.
+  Every text token meets WCAG AA >= 4.5:1 on its target surface (champagne-ink 6.3:1, gold-text 5.0:1 on bg).
 */
 @theme {
-  --color-bg: #f7f1e6; /* cream ground */
-  --color-surface: #f1e9da; /* alternate bands */
-  --color-raised: #fdfaf4; /* cards, inputs */
-  --color-sand: #ecd9b5; /* the one deeper band; ink and ink-soft only on it, never small gold text */
-  --color-ink: #16181b; /* headings, 15.8:1 */
-  --color-ink-soft: #4d4940; /* body copy, 8:1 */
-  --color-slate: #6a645a; /* secondary text, 5.2:1 */
-  --color-line: #e6dac4;
-  --color-line-strong: #d6c6a8;
-  --color-champagne: #c68b40; /* buttons and marks; ink on it is 6.1:1 */
-  --color-champagne-hover: #d29a4f;
-  --color-champagne-ink: #8a5f24; /* gold as small text */
-  --color-champagne-wash: #f3e6cf;
-  --color-gold-text: #a8722f; /* gold words in headings only */
-  --color-danger: #a8442f;
+  --color-bg: #faf8f4; /* warm alabaster ground */
+  --color-surface: #efebe2; /* stone linen alternate bands */
+  --color-raised: #ffffff; /* crisp white cards, inputs */
+  --color-sand: #e8dfd0; /* deeper stone accent; ink and ink-soft only on it */
+  --color-obsidian: #12161c; /* dark anchor band (footer, visiting card, owner bar) */
+  --color-obsidian-raised: #1b212a;
+  --color-obsidian-line: #28303c;
+  --color-on-dark: #f6f3ed; /* 16.4:1 on obsidian */
+  --color-on-dark-soft: #c9cdd4; /* 11.4:1 on obsidian */
+  --color-on-dark-gold: #e7b971; /* 10.0:1 on obsidian, 8.9:1 on obsidian-raised */
+  --color-ink: #14181f; /* headings, 16.8:1 on bg */
+  --color-ink-soft: #3f4650; /* body copy, 9.0:1 on bg */
+  --color-slate: #5c6470; /* secondary text, 5.6:1 on bg */
+  --color-line: #e3ddd2;
+  --color-line-strong: #cfc7b8;
+  --color-champagne: #c98b3a; /* burnished bronze buttons & marks; ink on it is 6.3:1 */
+  --color-champagne-hover: #d89a47; /* ink on it is 7.3:1 */
+  --color-champagne-ink: #825216; /* deep bronze small text, 6.3:1 on bg / 5.6:1 on surface */
+  --color-champagne-wash: #f5ebd9;
+  --color-gold-text: #96601a; /* burnished gold display text, 5.0:1 on bg / 4.5:1 on surface */
+  --color-danger: #a6332a; /* 6.3:1 on bg */
 
   --font-display: var(--nf-display), ui-sans-serif, system-ui, sans-serif;
   --font-sans: var(--nf-text), ui-sans-serif, system-ui, sans-serif;
@@ -37,8 +45,8 @@
   --default-transition-duration: 200ms;
   --default-transition-timing-function: cubic-bezier(0.25, 1, 0.5, 1);
 
-  --shadow-soft: 0 1px 2px rgb(60 40 10 / 0.04), 0 10px 28px -14px rgb(60 40 10 / 0.16);
-  --shadow-lift: 0 2px 4px rgb(60 40 10 / 0.05), 0 22px 44px -20px rgb(60 40 10 / 0.28);
+  --shadow-soft: 0 1px 2px rgb(20 24 31 / 0.04), 0 12px 28px -16px rgb(20 24 31 / 0.12);
+  --shadow-lift: 0 2px 6px rgb(20 24 31 / 0.06), 0 24px 48px -20px rgb(20 24 31 / 0.2);
 }
 
 @layer base {
@@ -64,7 +72,7 @@
   }
   p, figcaption, li { text-wrap: pretty; }
 
-  ::selection { background: #ecd6ad; color: var(--color-ink); }
+  ::selection { background: #efdcb9; color: var(--color-ink); }
   :focus-visible { outline: 2px solid var(--color-ink); outline-offset: 3px; }
   /* pressing: anything round gives way a little */
   :where(a, button).rounded-full:active { scale: 0.97; }
@@ -74,9 +82,9 @@
   ::placeholder { color: var(--color-slate); opacity: 1; }
 
   /* scrollbar from the palette */
-  html { scrollbar-color: #d6c6a8 transparent; }
+  html { scrollbar-color: #cfc7b8 transparent; }
   ::-webkit-scrollbar { width: 10px; height: 10px; }
-  ::-webkit-scrollbar-thumb { background: #d6c6a8; border-radius: 10px; border: 2px solid var(--color-bg); }
+  ::-webkit-scrollbar-thumb { background: #cfc7b8; border-radius: 10px; border: 2px solid var(--color-bg); }
   ::-webkit-scrollbar-track { background: transparent; }
 
   .tabular { font-variant-numeric: tabular-nums; }
@@ -281,30 +289,30 @@ html.lenis, html.lenis body { height: auto; }
 .faq::details-content { block-size: 0; overflow: clip; transition: block-size 320ms var(--ease-out-quart), content-visibility 320ms allow-discrete; }
 .faq[open]::details-content { block-size: auto; }
 
-/* hero: a warm circular champagne aura behind the Möbius circle, and a soft cream pool under the headline */
+/* hero: a warm circular champagne aura behind the Möbius circle, and a soft alabaster pool under the headline */
 .hero-haze {
-  background: radial-gradient(48% 48% at 50% 50%, rgb(216 167 92 / 0.2), rgb(232 198 138 / 0.08) 46%, transparent 74%);
+  background: radial-gradient(48% 48% at 50% 50%, rgb(217 166 86 / 0.18), rgb(232 198 138 / 0.07) 46%, transparent 74%);
 }
 .hero-pool {
-  background: radial-gradient(closest-side, rgb(247 241 230 / 0.64), rgb(247 241 230 / 0.38) 54%, rgb(247 241 230 / 0.1) 80%, transparent);
+  background: radial-gradient(closest-side, rgb(250 248 244 / 0.72), rgb(250 248 244 / 0.42) 54%, rgb(250 248 244 / 0.12) 80%, transparent);
 }
 
-/* the gold words in the headline: solid gold, 3.65:1 at heading size */
+/* the gold words in the headline: burnished bronze, 5.0:1 on alabaster */
 .gold-words { color: var(--color-gold-text); }
 
 /* scoped architectural utilities for the Live Example (#try) section only */
 .try-obsidian-surface {
-  background-color: #16181b;
-  background-image: linear-gradient(155deg, #1d2024 0%, #16181b 55%, #121417 100%);
+  background-color: #12161c;
+  background-image: linear-gradient(155deg, #1d242e 0%, #141920 55%, #0f1318 100%);
 }
 
 .try-map-grid {
-  background-color: #f4ecde;
+  background-color: #f4f0e8;
   background-image:
-    linear-gradient(to right, rgb(138 95 36 / 0.11) 1px, transparent 1px),
-    linear-gradient(to bottom, rgb(138 95 36 / 0.11) 1px, transparent 1px),
-    linear-gradient(to right, rgb(138 95 36 / 0.05) 1px, transparent 1px),
-    linear-gradient(to bottom, rgb(138 95 36 / 0.05) 1px, transparent 1px);
+    linear-gradient(to right, rgb(92 100 112 / 0.11) 1px, transparent 1px),
+    linear-gradient(to bottom, rgb(92 100 112 / 0.11) 1px, transparent 1px),
+    linear-gradient(to right, rgb(130 82 22 / 0.05) 1px, transparent 1px),
+    linear-gradient(to bottom, rgb(130 82 22 / 0.05) 1px, transparent 1px);
   background-size: 48px 48px, 48px 48px, 16px 16px, 16px 16px;
   background-position: -1px -1px;
 }
@@ -353,8 +361,8 @@ html.lenis, html.lenis body { height: auto; }
 }
 
 .try-ghost-rail {
-  stroke: #d6c6a8;
-  stroke-opacity: 0.48;
+  stroke: #cfc7b8;
+  stroke-opacity: 0.55;
 }
 
 /* fluid bronze node-chain handoff (components/try-it/service-chain.tsx)
@@ -369,11 +377,11 @@ html.lenis, html.lenis body { height: auto; }
 }
 
 .try-node-orb {
-  background: radial-gradient(110% 110% at 32% 24%, #fffdf9 0%, #f8f1e4 70%, #f1e5cf 100%);
+  background: radial-gradient(110% 110% at 32% 24%, #ffffff 0%, #f7f3ec 70%, #ece3d3 100%);
   box-shadow:
-    inset 0 1px 0 rgb(255 255 255 / 0.85),
-    0 1px 2px rgb(22 24 27 / 0.06),
-    0 8px 18px -10px rgb(94 60 18 / 0.3);
+    inset 0 1px 0 rgb(255 255 255 / 0.9),
+    0 1px 2px rgb(20 24 31 / 0.06),
+    0 8px 18px -10px rgb(20 24 31 / 0.22);
   transition:
     transform 210ms cubic-bezier(0.23, 1, 0.32, 1),
     border-color 180ms cubic-bezier(0.23, 1, 0.32, 1),
@@ -391,23 +399,23 @@ html.lenis, html.lenis body { height: auto; }
 }
 @media (hover: hover) and (pointer: fine) {
   .try-node-trigger:hover .try-node-orb {
-    background: linear-gradient(155deg, #d79e52 0%, #c68b40 65%, #b57b33 100%);
-    border-color: #9e6c28;
-    color: #16181b;
+    background: linear-gradient(155deg, #da9d4b 0%, #c98b3a 65%, #b3762a 100%);
+    border-color: #96601a;
+    color: #14181f;
     transform: translate3d(0, -1px, 0) scale(1.1);
     box-shadow:
       inset 0 1px 0 rgb(255 244 214 / 0.55),
-      0 2px 6px rgb(22 24 27 / 0.14),
-      0 14px 26px -12px rgb(94 60 18 / 0.48);
+      0 2px 6px rgb(20 24 31 / 0.14),
+      0 14px 26px -12px rgb(130 82 22 / 0.45);
   }
   .try-node-trigger:hover .try-node-ring {
     animation: try-node-ripple 1.1s cubic-bezier(0.23, 1, 0.32, 1) infinite;
   }
 }
 .try-node-trigger:focus-visible .try-node-orb {
-  background: linear-gradient(155deg, #d79e52 0%, #c68b40 65%, #b57b33 100%);
-  border-color: #16181b;
-  color: #16181b;
+  background: linear-gradient(155deg, #da9d4b 0%, #c98b3a 65%, #b3762a 100%);
+  border-color: #14181f;
+  color: #14181f;
   transform: scale(1.06);
 }
 .try-node-trigger:active .try-node-orb {

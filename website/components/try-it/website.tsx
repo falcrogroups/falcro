@@ -96,7 +96,7 @@ export default function Website({
 
       <figure className="mt-4 flex min-w-0 flex-1 flex-col justify-between">
         <SampleNote tone="editorial">{b.words.caption}</SampleNote>
-        <div className="flex min-w-0 flex-1 flex-col overflow-hidden rounded-[10px] border border-line-strong bg-raised shadow-[0_1px_2px_rgb(22_24_27/0.04),0_18px_36px_-22px_rgb(60_40_10/0.24)]">
+        <div className="flex min-w-0 flex-1 flex-col overflow-hidden rounded-[10px] border border-line-strong bg-raised shadow-[0_1px_2px_rgb(20_24_31/0.04),0_18px_36px_-22px_rgb(20_24_31/0.18)]">
           {/* Browser chrome showing the business name only — never a fabricated domain */}
           <div className="flex min-h-[46px] min-w-0 items-center justify-between gap-2.5 border-b border-line bg-surface/90 px-3.5 py-2.5">
             <div aria-hidden="true" className="flex shrink-0 items-center gap-1.5">
@@ -116,7 +116,7 @@ export default function Website({
           {/* Complete designed website hero with mini nav, live monogram, status & headline over the building facade */}
           <div
             aria-hidden="true"
-            className="relative flex min-h-[146px] w-full flex-col justify-between overflow-hidden border-b border-line bg-[#16181b] p-4 text-[#f7f1e6] sm:min-h-[188px] sm:p-5"
+            className="relative flex min-h-[146px] w-full flex-col justify-between overflow-hidden border-b border-line bg-obsidian p-4 text-on-dark sm:min-h-[188px] sm:p-5"
           >
             <img
               src={`/try-it/${b.id}-banner.webp`}
@@ -138,14 +138,14 @@ export default function Website({
             {/* Mini storefront navigation bar */}
             <div className="relative z-10 flex items-center justify-between gap-3">
               <span className="inline-flex min-w-0 items-center gap-2">
-                <span className="grid size-7 shrink-0 place-items-center rounded-[5px] border border-[#e8bc76]/55 bg-[#16181b]/75 font-display text-[11px] font-bold text-[#f2d6a0]">
+                <span className="grid size-7 shrink-0 place-items-center rounded-[5px] border border-on-dark-gold/55 bg-obsidian/75 font-display text-[11px] font-bold text-on-dark-gold">
                   {monogram}
                 </span>
                 <span className="truncate font-sans text-[0.7rem] font-medium tracking-[0.06em] text-[#f2d6a0] uppercase [text-shadow:0_1px_4px_rgb(0_0_0/0.6)]">
                   {b.kind}
                 </span>
               </span>
-              <span className="hidden items-center gap-3 text-[0.72rem] text-[#f7f1e6]/85 sm:inline-flex">
+              <span className="hidden items-center gap-3 text-[0.72rem] text-on-dark/88 sm:inline-flex">
                 {navLinks.map((label) => (
                   <span key={label}>{label}</span>
                 ))}
@@ -154,10 +154,10 @@ export default function Website({
 
             {/* Live website hero headline + tagline */}
             <div className="relative z-10 mt-10 min-w-0">
-              <p className="font-display text-[1.25rem] leading-tight font-bold tracking-[-0.02em] [overflow-wrap:anywhere] text-[#f7f1e6] sm:text-[1.35rem]">
+              <p className="font-display text-[1.25rem] leading-tight font-bold tracking-[-0.02em] [overflow-wrap:anywhere] text-on-dark sm:text-[1.35rem]">
                 {name}
               </p>
-              <p className="mt-1 text-[13px] leading-snug text-[#e6dac4]">{b.tagline}</p>
+              <p className="mt-1 text-[13px] leading-snug text-on-dark-soft">{b.tagline}</p>
             </div>
           </div>
 

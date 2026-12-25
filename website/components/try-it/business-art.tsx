@@ -84,7 +84,7 @@ export function Sign({ id, name, kind }: { id: BusinessId; name: string; kind: s
             className={cn(
               "pointer-events-none absolute flex items-center justify-center overflow-hidden px-[1%]",
               box.mounted &&
-                "rounded-[2px] border border-[#c68b40]/85 bg-[#252422] shadow-[inset_0_1px_0_rgb(255_244_214/0.14),0_2px_6px_rgb(22_24_27/0.28)]",
+                "rounded-[2px] border border-champagne/85 bg-obsidian shadow-[inset_0_1px_0_rgb(255_244_214/0.14),0_2px_6px_rgb(20_24_31/0.28)]",
             )}
             style={{
               left: `${box.left}%`,
@@ -105,7 +105,7 @@ export function Sign({ id, name, kind }: { id: BusinessId; name: string; kind: s
 
       {/* Mobile brass-trimmed nameplate plaque so the live business name stays unmistakable on small screens */}
       <div className="mt-2 flex justify-center sm:hidden">
-        <span className="inline-flex max-w-full items-center truncate rounded-[4px] border border-[#c68b40]/85 bg-[#252422] px-3.5 py-1.5 font-display text-[0.8125rem] leading-none font-semibold tracking-[0.09em] text-[#f2d6a0] uppercase shadow-[inset_0_1px_0_rgb(255_244_214/0.14),0_2px_6px_rgb(22_24_27/0.22)]">
+        <span className="inline-flex max-w-full items-center truncate rounded-[4px] border border-champagne/85 bg-obsidian px-3.5 py-1.5 font-display text-[0.8125rem] leading-none font-semibold tracking-[0.09em] text-on-dark-gold uppercase shadow-[inset_0_1px_0_rgb(255_244_214/0.14),0_2px_6px_rgb(20_24_31/0.22)]">
           {displayName}
         </span>
       </div>
@@ -124,8 +124,8 @@ export function Sign({ id, name, kind }: { id: BusinessId; name: string; kind: s
 
 /* Compact monoline editorial emblem used as watermark/seal accent on the obsidian Visiting Card. */
 export function Motif({ id, dark = false }: { id: BusinessId; dark?: boolean }) {
-  const stroke = dark ? "#f7f1e6" : "#16181b";
-  const accent = dark ? "#e8bc76" : "#8a5f24";
+  const stroke = dark ? "#f6f3ed" : "#14181f";
+  const accent = dark ? "#e7b971" : "#825216";
 
   return (
     <svg viewBox="0 0 32 32" className="size-7 shrink-0" fill="none" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
@@ -174,9 +174,9 @@ export function Motif({ id, dark = false }: { id: BusinessId; dark?: boolean }) 
 
 /* Bespoke miniature item thumbnail inside Stage 2's selectable rows so the storefront feels rich and tangible. */
 export function ItemArt({ id, index, active }: { id: BusinessId; index: number; active: boolean }) {
-  const stroke = active ? "#16181b" : "#4d4940";
-  const accent = active ? "#8a5f24" : "#c68b40";
-  const fill = active ? "#e8bc76" : "#f3e6cf";
+  const stroke = active ? "#14181f" : "#3f4650";
+  const accent = active ? "#825216" : "#c98b3a";
+  const fill = active ? "#e7b971" : "#f5ebd9";
 
   return (
     <span
@@ -203,7 +203,7 @@ export function ItemArt({ id, index, active }: { id: BusinessId; index: number; 
         {id === "shop" && index === 2 && (
           <g strokeWidth="1.35">
             <rect x="5" y="9" width="15" height="12" rx="1.2" fill={fill} fillOpacity="0.5" stroke={stroke} />
-            <rect x="8" y="6" width="15" height="12" rx="1.2" fill="#fdfaf4" stroke={stroke} />
+            <rect x="8" y="6" width="15" height="12" rx="1.2" fill="#ffffff" stroke={stroke} />
             <path d="M 8 7 L 15.5 13 L 23 7" stroke={accent} />
           </g>
         )}
@@ -241,9 +241,9 @@ export function ItemArt({ id, index, active }: { id: BusinessId; index: number; 
         {id === "restaurant" && index === 1 && (
           <g strokeWidth="1.35">
             <circle cx="14" cy="14" r="9.5" fill={fill} fillOpacity="0.5" stroke={stroke} />
-            <circle cx="11" cy="11.5" r="2.5" fill="#fdfaf4" stroke={accent} />
-            <circle cx="17.5" cy="11.5" r="2.5" fill="#fdfaf4" stroke={accent} />
-            <circle cx="14" cy="17.5" r="3" fill="#fdfaf4" stroke={stroke} />
+            <circle cx="11" cy="11.5" r="2.5" fill="#ffffff" stroke={accent} />
+            <circle cx="17.5" cy="11.5" r="2.5" fill="#ffffff" stroke={accent} />
+            <circle cx="14" cy="17.5" r="3" fill="#ffffff" stroke={stroke} />
           </g>
         )}
         {id === "restaurant" && index === 2 && (
@@ -283,7 +283,7 @@ export function ItemArt({ id, index, active }: { id: BusinessId; index: number; 
           <g strokeWidth="1.35">
             <rect x="5" y="13" width="8.5" height="8" rx="0.8" fill={fill} stroke={stroke} />
             <rect x="14.5" y="13" width="8.5" height="8" rx="0.8" fill={fill} stroke={stroke} />
-            <rect x="9.5" y="6" width="9" height="7" rx="0.8" fill="#fdfaf4" stroke={accent} />
+            <rect x="9.5" y="6" width="9" height="7" rx="0.8" fill="#ffffff" stroke={accent} />
             <line x1="4" y1="23" x2="24" y2="23" stroke={accent} strokeWidth="1.6" />
           </g>
         )}

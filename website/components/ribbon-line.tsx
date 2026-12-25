@@ -31,7 +31,7 @@ function toLine(name: string, points: Point[]): Line[] {
 }
 
 // bronze, from the shaded side of the logo's ring to the bright one
-const TONES = [[122, 80, 32], [198, 139, 64], [232, 188, 118]];
+const TONES = [[130, 82, 22], [201, 139, 58], [231, 185, 113]];
 function bronze(lit: number) {
   const at = lit * 2;
   const i = at >= 1 ? 1 : 0;

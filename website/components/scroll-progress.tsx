@@ -9,7 +9,7 @@ import { useStill } from "@/lib/use-still";
   On a phone the browser moves it by itself (.scroll-line in globals.css), with no script on scroll.
   Disabled under prefers-reduced-motion.
 */
-const LINE = "pointer-events-none fixed top-0 right-0 left-0 z-50 h-[2.5px] origin-left bg-gradient-to-r from-champagne-ink via-champagne to-[#e5ba73]";
+const LINE = "pointer-events-none fixed top-0 right-0 left-0 z-50 h-[2.5px] origin-left bg-gradient-to-r from-champagne-ink via-champagne to-on-dark-gold";
 
 export default function ScrollProgress() {
   const still = useStill();

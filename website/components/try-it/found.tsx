@@ -51,7 +51,7 @@ export default function Found({ b, name }: { b: Business; name: string }) {
             className="grid min-w-0 gap-5 lg:grid-cols-[1.08fr_1fr] lg:items-stretch"
           >
             {/* Local search card (clean, zero nested Spotlight lag, full miniature building icon) */}
-            <div className="flex min-w-0 flex-col justify-between rounded-[10px] border border-line-strong bg-raised p-4 shadow-[0_1px_2px_rgb(22_24_27/0.04),0_14px_28px_-20px_rgb(60_40_10/0.2)] sm:p-5">
+            <div className="flex min-w-0 flex-col justify-between rounded-[10px] border border-line-strong bg-raised p-4 shadow-[0_1px_2px_rgb(20_24_31/0.04),0_14px_28px_-20px_rgb(20_24_31/0.16)] sm:p-5">
               <div className="min-w-0">
                 <div className="flex items-center justify-between gap-3 pb-3">
                   <span className="font-sans text-[0.72rem] font-medium tracking-[0.07em] text-champagne-ink uppercase">
@@ -103,11 +103,11 @@ export default function Found({ b, name }: { b: Business; name: string }) {
                   preserveAspectRatio="xMidYMid slice"
                   className="pointer-events-none absolute inset-0 size-full"
                 >
-                  <path d="M 0 66 L 130 56 L 265 76 L 420 46" fill="none" stroke="#c68b40" strokeOpacity="0.3" strokeWidth="2.2" />
-                  <path d="M 210 0 L 194 104" fill="none" stroke="#8a5f24" strokeOpacity="0.2" strokeWidth="1.5" />
-                  <circle cx="201" cy="52" r="22" fill="#c68b40" fillOpacity="0.14" stroke="#8a5f24" strokeOpacity="0.32" strokeWidth="0.9" />
-                  <circle cx="201" cy="52" r="9.5" fill="#16181b" stroke="#e8bc76" strokeWidth="1.5" />
-                  <circle cx="201" cy="52" r="3" fill="#e8bc76" />
+                  <path d="M 0 66 L 130 56 L 265 76 L 420 46" fill="none" stroke="#c98b3a" strokeOpacity="0.32" strokeWidth="2.2" />
+                  <path d="M 210 0 L 194 104" fill="none" stroke="#825216" strokeOpacity="0.22" strokeWidth="1.5" />
+                  <circle cx="201" cy="52" r="22" fill="#c98b3a" fillOpacity="0.14" stroke="#825216" strokeOpacity="0.32" strokeWidth="0.9" />
+                  <circle cx="201" cy="52" r="9.5" fill="#12161c" stroke="#e7b971" strokeWidth="1.5" />
+                  <circle cx="201" cy="52" r="3" fill="#e7b971" />
                 </svg>
                 <span className="relative inline-flex items-center gap-1.5 rounded-[4px] border border-line-strong bg-raised/95 px-2 py-0.5 font-sans text-[0.6875rem] font-medium tracking-[0.04em] text-slate uppercase">
                   <MapPin className="size-3 text-champagne-ink" strokeWidth={2} />
@@ -118,7 +118,7 @@ export default function Found({ b, name }: { b: Business; name: string }) {
 
             {/* Foil-styled obsidian visiting card + REAL designed live-personalized social poster */}
             <div className="flex min-w-0 flex-col justify-between gap-4">
-              <div className="try-obsidian-surface try-foil-sheen relative min-w-0 rounded-[10px] border border-[#d8a254]/35 p-5 text-[#f7f1e6] shadow-[inset_0_1px_0_rgb(255_244_214/0.12),0_18px_36px_-22px_rgb(22_24_27/0.5)] transition-transform duration-200 ease-out-quart hover:-translate-y-0.5 sm:p-6">
+              <div className="try-obsidian-surface try-foil-sheen relative min-w-0 rounded-[10px] border border-[#d8a254]/35 p-5 text-on-dark shadow-[inset_0_1px_0_rgb(255_244_214/0.12),0_18px_36px_-22px_rgb(18_22_28/0.55)] transition-transform duration-200 ease-out-quart hover:-translate-y-0.5 sm:p-6">
                 <span className="pointer-events-none absolute top-2.5 right-2.5 h-3 w-3 border-t border-r border-[#d8a254]/50" />
                 <span className="pointer-events-none absolute bottom-2.5 left-2.5 h-3 w-3 border-b border-l border-[#d8a254]/50" />
                 <span className="pointer-events-none absolute right-6 bottom-5 opacity-[0.14]">
@@ -126,25 +126,25 @@ export default function Found({ b, name }: { b: Business; name: string }) {
                 </span>
 
                 <div className="relative z-10 flex items-center justify-between gap-3">
-                  <span className="grid size-10 shrink-0 place-items-center rounded-full border border-[#d8a254]/65 bg-[#16181b]/80 font-display text-[13.5px] font-bold tracking-[0.04em] text-[#e8bc76]">
+                  <span className="grid size-10 shrink-0 place-items-center rounded-full border border-[#d8a254]/65 bg-obsidian/80 font-display text-[13.5px] font-bold tracking-[0.04em] text-on-dark-gold">
                     {monogram}
                   </span>
-                  <span className="font-sans text-[0.72rem] font-medium tracking-[0.08em] text-[#e8bc76] uppercase">
+                  <span className="font-sans text-[0.72rem] font-medium tracking-[0.08em] text-on-dark-gold uppercase">
                     Visiting card
                   </span>
                 </div>
-                <div className="relative z-10 mt-6 min-w-0 border-t border-[#e6dac4]/14 pt-4">
-                  <p className="font-display text-[17.5px] leading-snug font-semibold tracking-[0.02em] [overflow-wrap:anywhere] text-[#f7f1e6]">
+                <div className="relative z-10 mt-6 min-w-0 border-t border-on-dark/14 pt-4">
+                  <p className="font-display text-[17.5px] leading-snug font-semibold tracking-[0.02em] [overflow-wrap:anywhere] text-on-dark">
                     {name}
                   </p>
-                  <p className="mt-1 text-[13.5px] leading-snug text-[#d8cbb3]">{b.tagline}</p>
+                  <p className="mt-1 text-[13.5px] leading-snug text-on-dark-soft">{b.tagline}</p>
                 </div>
               </div>
 
               {/* Designed Instagram/social poster frame: turns the photo into a real branded campaign post */}
-              <div className="flex min-w-0 flex-1 flex-col overflow-hidden rounded-[10px] border border-line-strong bg-raised shadow-[0_1px_2px_rgb(22_24_27/0.04),0_14px_28px_-20px_rgb(60_40_10/0.2)]">
+              <div className="flex min-w-0 flex-1 flex-col overflow-hidden rounded-[10px] border border-line-strong bg-raised shadow-[0_1px_2px_rgb(20_24_31/0.04),0_14px_28px_-20px_rgb(20_24_31/0.16)]">
                 <div className="flex min-w-0 items-center gap-2.5 px-4 py-2.5 sm:px-5">
-                  <span className="grid size-7 shrink-0 place-items-center rounded-full border border-champagne/50 bg-ink font-display text-[11px] font-bold text-[#e8bc76]">
+                  <span className="grid size-7 shrink-0 place-items-center rounded-full border border-champagne/50 bg-obsidian font-display text-[11px] font-bold text-on-dark-gold">
                     {monogram}
                   </span>
                   <div className="min-w-0 flex-1">
@@ -152,14 +152,14 @@ export default function Found({ b, name }: { b: Business; name: string }) {
                     <p className="font-sans text-[0.6875rem] font-medium tracking-[0.05em] text-slate uppercase">Social post</p>
                   </div>
                   <div className="flex shrink-0 items-center gap-1">
-                    {["#16181b", "#c68b40", "#f3e6cf"].map((c) => (
+                    {["#12161c", "#c98b3a", "#faf8f4"].map((c) => (
                       <span key={c} className="size-3 rounded-[2px] border border-line-strong" style={{ background: c }} />
                     ))}
                   </div>
                 </div>
 
                 {/* Live-personalized branded poster canvas */}
-                <div className="relative flex min-h-[192px] w-full flex-1 flex-col justify-between overflow-hidden border-t border-line bg-[#16181b] p-5 text-[#f7f1e6]">
+                <div className="relative flex min-h-[192px] w-full flex-1 flex-col justify-between overflow-hidden border-t border-line bg-obsidian p-5 text-on-dark">
                   <img
                     src={`/try-it/${b.id}-post.webp`}
                     alt=""
@@ -174,23 +174,23 @@ export default function Found({ b, name }: { b: Business; name: string }) {
                     className="pointer-events-none absolute inset-0"
                     style={{
                       background:
-                        "linear-gradient(180deg, rgb(22 24 27 / 0.42) 0%, rgb(22 24 27 / 0.28) 40%, rgb(22 24 27 / 0.84) 100%)",
+                        "linear-gradient(180deg, rgb(18 22 28 / 0.44) 0%, rgb(18 22 28 / 0.28) 40%, rgb(18 22 28 / 0.86) 100%)",
                     }}
                   />
                   <div className="relative z-10 flex items-center justify-between gap-2">
-                    <span className="shrink-0 rounded-[3px] border border-[#e8bc76]/55 bg-[#16181b]/70 px-2 py-0.5 font-sans text-[0.6875rem] font-semibold tracking-[0.06em] text-[#f2d6a0] uppercase">
+                    <span className="shrink-0 rounded-[3px] border border-on-dark-gold/55 bg-obsidian/75 px-2 py-0.5 font-sans text-[0.6875rem] font-semibold tracking-[0.06em] text-on-dark-gold uppercase">
                       {postMeta.tag}
                     </span>
-                    <span className="min-w-0 truncate rounded-[3px] bg-[#16181b]/60 px-2 py-0.5 text-right font-sans text-[0.6875rem] font-medium tracking-[0.05em] text-[#f7f1e6]/90 uppercase">
+                    <span className="min-w-0 truncate rounded-[3px] bg-obsidian/65 px-2 py-0.5 text-right font-sans text-[0.6875rem] font-medium tracking-[0.05em] text-on-dark/92 uppercase">
                       {name}
                     </span>
                   </div>
 
                   <div className="relative z-10 mt-8 flex items-end justify-between gap-3">
-                    <p className="max-w-[18ch] font-display text-[1.28rem] leading-[1.12] font-bold tracking-[-0.02em] text-[#f7f1e6] [text-shadow:0_1px_8px_rgb(0_0_0/0.35)]">
+                    <p className="max-w-[18ch] font-display text-[1.28rem] leading-[1.12] font-bold tracking-[-0.02em] text-on-dark [text-shadow:0_1px_8px_rgb(0_0_0/0.35)]">
                       {b.post}
                     </p>
-                    <span className="inline-flex shrink-0 items-center gap-1 rounded-[4px] border border-[#e8bc76]/60 bg-[#16181b]/75 px-2.5 py-1 text-[0.72rem] font-medium text-[#f2d6a0]">
+                    <span className="inline-flex shrink-0 items-center gap-1 rounded-[4px] border border-on-dark-gold/60 bg-obsidian/78 px-2.5 py-1 text-[0.72rem] font-medium text-on-dark-gold">
                       {postMeta.cta}
                       <ArrowUpRight className="size-3" strokeWidth={2} />
                     </span>

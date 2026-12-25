@@ -23,9 +23,9 @@ function AvatarRing({ initials }: { initials: string }) {
   return (
     <span aria-hidden="true" className="relative grid size-16 shrink-0 place-items-center rounded-full font-display text-[0.95rem] font-bold text-champagne-ink">
       <svg viewBox="0 0 64 64" className="pointer-events-none absolute inset-0 size-full" fill="none">
-        <circle cx="32" cy="32" r="29" stroke="#c68b40" strokeOpacity="0.32" strokeWidth="1.25" />
-        <circle cx="32" cy="32" r="24.5" stroke="#b87e34" strokeWidth="2.5" />
-        <circle cx="32" cy="32" r="24.5" stroke="#f2d6a0" strokeOpacity="0.6" strokeWidth="0.75" strokeDasharray="36 120" strokeDashoffset="-18" />
+        <circle cx="32" cy="32" r="29" stroke="#c98b3a" strokeOpacity="0.34" strokeWidth="1.25" />
+        <circle cx="32" cy="32" r="24.5" stroke="#96601a" strokeWidth="2.5" />
+        <circle cx="32" cy="32" r="24.5" stroke="#f2d6a0" strokeOpacity="0.65" strokeWidth="0.75" strokeDasharray="36 120" strokeDashoffset="-18" />
       </svg>
       <span className="relative">{initials}</span>
     </span>
@@ -104,7 +104,7 @@ export default function WhyFalcro() {
                 alt="The Falcro mark: a bronze bird flying through a ring"
                 width={510}
                 height={440}
-                className="mx-auto block h-auto w-full md:drop-shadow-[0_18px_28px_rgb(60_40_10/0.14)]"
+                className="mx-auto block h-auto w-full md:drop-shadow-[0_18px_28px_rgb(20_24_31/0.12)]"
               />
               <div data-parts aria-hidden="true" className="invisible absolute inset-0 [&_img]:absolute [&_img]:inset-0 [&_img]:size-full">
                 <img data-part="ring" src="/intro/arcs.webp" alt="" decoding="async" style={{ transformOrigin: "54.8% 58.6%" }} />

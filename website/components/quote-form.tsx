@@ -46,7 +46,7 @@ const sendsByMailApp = !company.web3formsKey && !company.formEndpoint;
 const serviceName = (id: string) => services.find((s) => s.id === id)?.name ?? "Not sure yet";
 
 const field =
-  "h-12 w-full rounded-inner border border-slate/80 bg-raised px-4 text-[0.95rem] text-ink outline-none transition-[border-color,box-shadow] hover:border-slate focus:border-ink focus:shadow-[0_0_0_3px_rgb(184_149_94/0.25)] aria-[invalid=true]:border-danger";
+  "h-12 w-full rounded-inner border border-slate/70 bg-raised px-4 text-[0.95rem] text-ink outline-none transition-[border-color,box-shadow] hover:border-slate focus:border-ink focus:shadow-[0_0_0_3px_rgb(201_139_58/0.24)] aria-[invalid=true]:border-danger";
 
 function Err({ id, msg }: { id: string; msg?: string }) {
   return (

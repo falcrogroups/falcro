@@ -144,7 +144,7 @@ export default function Services() {
               aria-labelledby={`svc-${s.id}-h`}
               className={cn(
                 "rounded-card border transition-[background-color,border-color,box-shadow] ease-out-quart",
-                isActive ? "border-champagne bg-raised shadow-soft" : "border-line bg-surface/55 hover:border-line-strong hover:bg-raised/80",
+                isActive ? "border-champagne bg-raised shadow-soft" : "border-line-strong/80 bg-bg/85 hover:border-champagne/60 hover:bg-raised",
               )}
             >
               <button
@@ -233,7 +233,7 @@ export default function Services() {
           );
         })}
 
-        <div className="mt-3 flex flex-col gap-4 rounded-card border border-line bg-surface/55 p-5 sm:flex-row sm:items-center sm:justify-between">
+        <div className="mt-3 flex flex-col gap-4 rounded-card border border-line-strong/80 bg-bg/85 p-5 sm:flex-row sm:items-center sm:justify-between">
           <p className="text-[1rem] text-ink-soft">Choose one, or combine them. Every service starts with a quote.</p>
           <Button asChild size="md" className="w-full shrink-0 sm:w-auto">
             <a href="#quote">
@@ -580,7 +580,7 @@ function AiBeamPreview({ still }: { still: boolean }) {
           })}
         </svg>
         <div aria-hidden="true" className="h-full w-px bg-line-strong sm:hidden" />
-        <div className="pointer-events-none absolute top-1/2 left-1/2 grid size-10 -translate-x-1/2 -translate-y-1/2 place-items-center rounded-full border-2 border-champagne bg-ink text-[#f3d9a4] shadow-soft sm:top-[55.5%]">
+        <div className="pointer-events-none absolute top-1/2 left-1/2 grid size-10 -translate-x-1/2 -translate-y-1/2 place-items-center rounded-full border-2 border-champagne bg-obsidian text-on-dark-gold shadow-soft sm:top-[55.5%]">
           <Bot className="size-4" strokeWidth={1.85} aria-hidden />
         </div>
       </div>
@@ -654,16 +654,16 @@ function DesignPreview({ still }: { still: boolean }) {
             animate={{ opacity: 1, scale: 1 }}
             exit={{ opacity: 0 }}
             transition={{ duration: 0.22 }}
-            className="rounded-inner bg-ink p-5 text-[#f7f1e6] shadow-soft"
+            className="rounded-inner border border-obsidian-line bg-obsidian p-5 text-on-dark shadow-soft"
           >
             <div className="flex items-center justify-between">
               <span className="grid size-10 place-items-center rounded-full bg-champagne font-display text-[0.95rem] font-bold text-ink">NV</span>
-              <span className="font-mono text-[0.74rem] tracking-[0.08em] text-[#e6dac4] uppercase">{medium}</span>
+              <span className="font-mono text-[0.74rem] tracking-[0.08em] text-on-dark-gold uppercase">{medium}</span>
             </div>
-            <p className="mt-5 font-display text-[1.15rem] font-bold text-[#f7f1e6]">
+            <p className="mt-5 font-display text-[1.15rem] font-bold text-on-dark">
               {medium === "card" ? "Nila Veda Organics" : medium === "poster" ? "Grand Opening This Saturday" : "Fresh Cold-Pressed Oils"}
             </p>
-            <p className="mt-1 text-[0.85rem] text-[#d8cbb3]">
+            <p className="mt-1 text-[0.85rem] text-on-dark-soft">
               {medium === "card"
                 ? "Pure cold-pressed oils & spices · Chennai"
                 : medium === "poster"

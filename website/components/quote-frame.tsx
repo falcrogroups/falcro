@@ -50,16 +50,16 @@ export default function QuoteFrame() {
     <svg ref={svg} aria-hidden="true" width={w} height={h} className="pointer-events-none absolute -inset-px z-20 overflow-visible">
       <defs>
         <linearGradient id="quote-frame" x1="0" y1="0" x2="1" y2="1">
-          <stop offset="0" stopColor="#e0b46e" />
-          <stop offset="0.35" stopColor="#c68b40" />
-          <stop offset="0.6" stopColor="#8a5f24" />
-          <stop offset="0.82" stopColor="#c68b40" />
-          <stop offset="1" stopColor="#e8c07c" />
+          <stop offset="0" stopColor="#e7b971" />
+          <stop offset="0.35" stopColor="#c98b3a" />
+          <stop offset="0.6" stopColor="#825216" />
+          <stop offset="0.82" stopColor="#c98b3a" />
+          <stop offset="1" stopColor="#e7b971" />
         </linearGradient>
       </defs>
       {w ? (
         <g fill="none" strokeWidth="2" strokeLinecap="round">
-          <path data-lead pathLength={1000} stroke="#c68b40" strokeDasharray="1000 1000" strokeDashoffset="1000" d={`M ${-w * 0.32} -84 C ${-w * 0.16} -84, ${-w * 0.12} 0, ${R + 20} 0`} />
+          <path data-lead pathLength={1000} stroke="#c98b3a" strokeDasharray="1000 1000" strokeDashoffset="1000" d={`M ${-w * 0.32} -84 C ${-w * 0.16} -84, ${-w * 0.12} 0, ${R + 20} 0`} />
           <path
             data-ring
             pathLength={1000}

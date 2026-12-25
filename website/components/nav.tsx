@@ -32,7 +32,7 @@ const serviceIcons: Record<string, LucideIcon> = {
 };
 
 // `home` marks the menu's own logo, the one the bird flies to: while it is away only the ring is there (globals.css).
-export function Logo({ className, as = "a", home = false }: { className?: string; as?: "a" | "span"; home?: boolean }) {
+export function Logo({ className, as = "a", home = false, dark = false }: { className?: string; as?: "a" | "span"; home?: boolean; dark?: boolean }) {
   const mark = (
     <>
       {home ? (
@@ -47,8 +47,8 @@ export function Logo({ className, as = "a", home = false }: { className?: string
         <img src="/falcro-mark.png" alt="" width={44} height={38} className="h-[38px] w-auto" aria-hidden="true" />
       )}
       <span aria-hidden="true" className="grid leading-none">
-        <span className="font-display text-[1.32rem] font-normal tracking-[0.06em] text-ink">FALCRO</span>
-        <span className="mt-[3px] pl-[0.2em] font-display text-[0.6rem] font-medium tracking-[0.42em] text-champagne-ink">GROUPS</span>
+        <span className={cn("font-display text-[1.32rem] font-normal tracking-[0.06em]", dark ? "text-on-dark" : "text-ink")}>FALCRO</span>
+        <span className={cn("mt-[3px] pl-[0.2em] font-display text-[0.6rem] font-medium tracking-[0.42em]", dark ? "text-on-dark-gold" : "text-champagne-ink")}>GROUPS</span>
       </span>
     </>
   );
@@ -62,7 +62,11 @@ export function Logo({ className, as = "a", home = false }: { className?: string
     );
   }
   return (
-    <a href="#top" aria-label="Falcro Groups, home" className={cls}>
+    <a
+      href="#top"
+      aria-label="Falcro Groups, home"
+      className={cn(cls, dark && "rounded-sm focus-visible:outline-on-dark-gold")}
+    >
       {mark}
     </a>
   );

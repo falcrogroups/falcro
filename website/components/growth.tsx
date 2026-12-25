@@ -85,7 +85,7 @@ export default function Growth() {
                 <span
                   className={cn(
                     "grid size-9 shrink-0 place-items-center rounded-full transition-colors duration-250",
-                    focused ? "bg-ink text-[#f3d9a4]" : "bg-champagne text-ink",
+                    focused ? "bg-obsidian text-on-dark-gold" : "bg-champagne text-ink",
                   )}
                 >
                   <Icon className="size-[18px]" strokeWidth={1.75} />

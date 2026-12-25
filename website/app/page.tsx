@@ -132,7 +132,7 @@ export default function Home() {
         </div>
 
         {/* WHAT WE BUILD */}
-        <section id="services" aria-labelledby="services-h" className={`relative z-[20] bg-bg pb-20 sm:pb-28 ${projects.length ? "pt-20 sm:pt-28" : "pt-12 sm:pt-16"}`}>
+        <section id="services" aria-labelledby="services-h" className={`relative z-[20] border-t border-line bg-surface pb-20 sm:pb-28 ${projects.length ? "pt-20 sm:pt-28" : "pt-12 sm:pt-16"}`}>
           <Container>
             <SectionHead id="services-h" title="What we build" />
             <Services />
@@ -140,14 +140,14 @@ export default function Home() {
         </section>
 
         {/* WHY FALCRO: the mark, what a customer can count on, and who is behind it */}
-        <section id="why" aria-labelledby="why-h" className="py-20 sm:py-28">
+        <section id="why" aria-labelledby="why-h" className="border-t border-line bg-bg py-20 sm:py-28">
           <Container>
             <WhyFalcro />
           </Container>
         </section>
 
         {/* HOW WE WORK */}
-        <section id="process" aria-labelledby="process-h" className="pt-4 pb-20 sm:pt-8 sm:pb-28">
+        <section id="process" aria-labelledby="process-h" className="border-t border-line bg-surface py-20 sm:py-28">
           <Container>
             <SectionHead id="process-h" centred title="How a project with us goes" lead="Six steps. You always know what comes next." />
             <Process steps={steps} />
@@ -155,7 +155,7 @@ export default function Home() {
         </section>
 
         {/* QUESTIONS */}
-        <section id="faq" aria-labelledby="faq-h" className="pb-20 sm:pb-28">
+        <section id="faq" aria-labelledby="faq-h" className="border-t border-line bg-bg py-20 sm:py-28">
           <Container>
             <div className="grid gap-x-8 gap-y-8 lg:grid-cols-12">
               <div className="lg:col-span-4">
@@ -177,7 +177,7 @@ export default function Home() {
         </section>
 
         {/* QUOTE */}
-        <section id="quote" aria-labelledby="quote-h" className="bg-surface py-20 sm:py-28">
+        <section id="quote" aria-labelledby="quote-h" className="border-t border-line bg-surface py-20 sm:py-28">
           <Container>
             {/* on a phone the form comes straight after the heading, and what happens next follows it */}
             <div className="grid gap-y-8 lg:grid-cols-12 lg:grid-rows-[auto_1fr] lg:gap-x-8 lg:gap-y-10">
@@ -226,21 +226,21 @@ export default function Home() {
         </section>
       </main>
 
-      <footer className="relative z-[10] pt-6">
+      <footer className="relative z-[10] border-t border-champagne/40 bg-obsidian pt-6 text-on-dark">
         <Container>
           <div className="grid grid-cols-2 gap-8 py-14 sm:py-16 lg:grid-cols-12">
             <div className="col-span-2 grid content-start gap-4 lg:col-span-4">
-              <Logo />
-              <p className="max-w-[32ch] text-ink-soft">
+              <Logo dark />
+              <p className="max-w-[32ch] text-on-dark-soft">
                 Websites, apps, design, AI and SEO for businesses in {company.city} and across {company.country}.
               </p>
             </div>
             <div className="col-span-1 lg:col-span-3">
-              <h2 className="font-sans text-sm font-medium text-slate">Services</h2>
+              <h2 className="font-sans text-sm font-medium text-on-dark-gold">Services</h2>
               <ul className="mt-3 grid">
                 {services.map((s) => (
                   <li key={s.id}>
-                    <a className="inline-flex min-h-11 items-center leading-snug text-ink-soft transition-colors hover:text-champagne-ink lg:min-h-9" href={`#svc-${s.id}`}>
+                    <a className="inline-flex min-h-11 items-center rounded-sm leading-snug text-on-dark-soft transition-colors hover:text-on-dark focus-visible:outline-on-dark-gold lg:min-h-9" href={`#svc-${s.id}`}>
                       {s.name}
                     </a>
                   </li>
@@ -248,16 +248,16 @@ export default function Home() {
               </ul>
             </div>
             <div className="col-span-1 lg:col-span-2">
-              <h2 className="font-sans text-sm font-medium text-slate">Company</h2>
+              <h2 className="font-sans text-sm font-medium text-on-dark-gold">Company</h2>
               <ul className="mt-3 grid">
                 <li>
-                  <a className="inline-flex min-h-11 items-center leading-snug text-ink-soft transition-colors hover:text-champagne-ink lg:min-h-9" href="#top">
+                  <a className="inline-flex min-h-11 items-center rounded-sm leading-snug text-on-dark-soft transition-colors hover:text-on-dark focus-visible:outline-on-dark-gold lg:min-h-9" href="#top">
                     Home
                   </a>
                 </li>
                 {[...nav.filter((n) => n.href !== "#services"), { label: "Questions", href: "#faq" }].map((n) => (
                   <li key={n.href}>
-                    <a className="inline-flex min-h-11 items-center leading-snug text-ink-soft transition-colors hover:text-champagne-ink lg:min-h-9" href={n.href}>
+                    <a className="inline-flex min-h-11 items-center rounded-sm leading-snug text-on-dark-soft transition-colors hover:text-on-dark focus-visible:outline-on-dark-gold lg:min-h-9" href={n.href}>
                       {n.label}
                     </a>
                   </li>
@@ -265,28 +265,28 @@ export default function Home() {
               </ul>
             </div>
             <div className="col-span-2 lg:col-span-3">
-              <h2 className="font-sans text-sm font-medium text-slate">Contact</h2>
+              <h2 className="font-sans text-sm font-medium text-on-dark-gold">Contact</h2>
               <ul className="mt-3 grid">
                 {company.phone ? (
                   <li>
-                    <a className="inline-flex min-h-11 items-center whitespace-nowrap text-ink-soft transition-colors hover:text-champagne-ink lg:min-h-9" href={tel}>
+                    <a className="inline-flex min-h-11 items-center rounded-sm whitespace-nowrap text-on-dark-soft transition-colors hover:text-on-dark focus-visible:outline-on-dark-gold lg:min-h-9" href={tel}>
                       {company.phone}
                     </a>
                   </li>
                 ) : null}
                 <li>
-                  <a className="inline-flex min-h-11 items-center [overflow-wrap:anywhere] text-ink-soft transition-colors hover:text-champagne-ink lg:min-h-9" href={mail}>
+                  <a className="inline-flex min-h-11 items-center rounded-sm [overflow-wrap:anywhere] text-on-dark-soft transition-colors hover:text-on-dark focus-visible:outline-on-dark-gold lg:min-h-9" href={mail}>
                     {company.email}
                   </a>
                 </li>
-                <li className="pt-1 text-ink-soft">
+                <li className="pt-1 text-on-dark-soft">
                   {company.city}, {company.country}
                 </li>
               </ul>
             </div>
           </div>
 
-          <div className="flex flex-col gap-2 border-t border-line py-8 text-sm text-slate sm:flex-row sm:justify-between">
+          <div className="flex flex-col gap-2 border-t border-obsidian-line py-8 text-sm text-on-dark-soft sm:flex-row sm:justify-between">
             <span>
               &copy; {company.founded} {company.name}. Registered MSME: {company.udyam}.
             </span>

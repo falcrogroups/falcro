@@ -84,16 +84,16 @@ export default function Process({ steps }: { steps: Step[] }) {
         <svg data-wave viewBox={`0 0 ${W} ${H}`} preserveAspectRatio="none" className="block h-[90px] w-full overflow-visible" aria-hidden="true">
           <defs>
             <linearGradient id="wave-gold-track" x1="0" x2="1" y1="0" y2="0">
-              <stop offset="0" stopColor="#c68b40" stopOpacity="0" />
-              <stop offset="0.08" stopColor="#c68b40" stopOpacity="0.28" />
-              <stop offset="0.92" stopColor="#b47a32" stopOpacity="0.28" />
-              <stop offset="1" stopColor="#b47a32" stopOpacity="0" />
+              <stop offset="0" stopColor="#c98b3a" stopOpacity="0" />
+              <stop offset="0.08" stopColor="#c98b3a" stopOpacity="0.28" />
+              <stop offset="0.92" stopColor="#96601a" stopOpacity="0.28" />
+              <stop offset="1" stopColor="#96601a" stopOpacity="0" />
             </linearGradient>
             <linearGradient id="wave-gold-active" x1="0" x2="1" y1="0" y2="0">
-              <stop offset="0" stopColor="#c68b40" stopOpacity="0.2" />
-              <stop offset="0.1" stopColor="#c68b40" />
-              <stop offset="0.5" stopColor="#e0b46e" />
-              <stop offset="1" stopColor="#a8722f" />
+              <stop offset="0" stopColor="#c98b3a" stopOpacity="0.22" />
+              <stop offset="0.1" stopColor="#c98b3a" />
+              <stop offset="0.5" stopColor="#e7b971" />
+              <stop offset="1" stopColor="#825216" />
             </linearGradient>
           </defs>
           <path d={WAVE_PATH} fill="none" stroke="url(#wave-gold-track)" strokeWidth="2.25" strokeLinecap="round" vectorEffect="non-scaling-stroke" />
@@ -131,7 +131,7 @@ export default function Process({ steps }: { steps: Step[] }) {
                       "absolute left-1/2 -translate-x-1/2",
                       NODE,
                       selected
-                        ? "scale-115 border-champagne bg-champagne text-ink shadow-[0_8px_18px_-8px_rgb(138_95_36/0.65)]"
+                        ? "scale-115 border-champagne bg-champagne text-ink shadow-[0_8px_18px_-8px_rgb(130_82_22/0.62)]"
                         : reached
                           ? "border-champagne bg-champagne-wash text-champagne-ink"
                           : "border-champagne/60 bg-raised text-champagne-ink group-hover:border-champagne group-hover:bg-champagne-wash",

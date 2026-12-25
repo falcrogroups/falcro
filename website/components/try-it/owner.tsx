@@ -43,14 +43,14 @@ export default function Owner({
         <SampleNote tone="editorial">
           The owner&apos;s own screen. The names and numbers are invented.
         </SampleNote>
-        <div className="flex min-w-0 flex-1 flex-col overflow-hidden rounded-[10px] border border-line-strong bg-raised shadow-[0_1px_2px_rgb(22_24_27/0.04),0_18px_36px_-22px_rgb(60_40_10/0.22)]">
+        <div className="flex min-w-0 flex-1 flex-col overflow-hidden rounded-[10px] border border-line-strong bg-raised shadow-[0_1px_2px_rgb(20_24_31/0.04),0_18px_36px_-22px_rgb(20_24_31/0.18)]">
           {/* Sleek single obsidian header strip — visually separates Owner Console from Customer Storefront */}
-          <div className="flex min-h-[46px] min-w-0 items-center justify-between gap-3 border-b border-ink bg-ink px-4 py-2.5 text-[#f7f1e6]">
-            <p className="min-w-0 truncate font-display text-[13.5px] font-semibold tracking-[0.015em] text-[#f7f1e6]">
+          <div className="flex min-h-[46px] min-w-0 items-center justify-between gap-3 border-b border-obsidian-line bg-obsidian px-4 py-2.5 text-on-dark">
+            <p className="min-w-0 truncate font-display text-[13.5px] font-semibold tracking-[0.015em] text-on-dark">
               {name}
             </p>
-            <span className="inline-flex shrink-0 items-center gap-1.5 font-sans text-[0.7rem] font-medium tracking-[0.06em] text-[#e8bc76] uppercase">
-              <span aria-hidden="true" className="size-1.5 rounded-full bg-[#e8bc76]" />
+            <span className="inline-flex shrink-0 items-center gap-1.5 font-sans text-[0.7rem] font-medium tracking-[0.06em] text-on-dark-gold uppercase">
+              <span aria-hidden="true" className="size-1.5 rounded-full bg-on-dark-gold" />
               Owner console
             </span>
           </div>
