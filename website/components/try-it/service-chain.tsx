@@ -44,6 +44,11 @@ const DESKTOP_WAVE_D = [
   "C 1142 170.8, 1168 140, 1200 140",
 ].join(" ");
 
+// Masked strictly to the 4px silk curve so zero rectangular band ever shows behind labels or cream ground
+const DESKTOP_WAVE_MASK = `url("data:image/svg+xml,${encodeURIComponent(
+  `<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1200 280' preserveAspectRatio='none'><path d='${DESKTOP_WAVE_D}' fill='none' stroke='#000' stroke-width='5' stroke-linecap='round'/></svg>`,
+)}")`;
+
 const MOBILE_WAVE_D =
   "M 27 0 C 27 22, 23 40, 23 60 C 23 100, 31 125, 31 165 C 31 205, 23 230, 23 270 C 23 310, 31 335, 31 375 C 31 415, 23 440, 23 480 C 23 500, 27 510, 27 520";
 
@@ -105,19 +110,23 @@ export default function ServiceChain({
           <path d={DESKTOP_WAVE_D} fill="none" stroke="url(#try-chain-bronze)" strokeWidth="1.8" strokeLinecap="round" vectorEffect="non-scaling-stroke" />
         </svg>
 
-        {/* GPU-composited soft light sweep traveling over the static cream ground (transform-only, ~0% CPU) */}
+        {/* GPU-composited glint masked STRICTLY to the 4px curved wave path — zero box artifact behind text */}
         <div
           aria-hidden="true"
           className="pointer-events-none absolute inset-0 overflow-hidden"
           style={{
-            WebkitMaskImage: "linear-gradient(to right, transparent 0%, #000 12%, #000 88%, transparent 100%)",
-            maskImage: "linear-gradient(to right, transparent 0%, #000 12%, #000 88%, transparent 100%)",
+            WebkitMaskImage: DESKTOP_WAVE_MASK,
+            maskImage: DESKTOP_WAVE_MASK,
+            WebkitMaskSize: "100% 100%",
+            maskSize: "100% 100%",
+            WebkitMaskRepeat: "no-repeat",
+            maskRepeat: "no-repeat",
           }}
         >
           <div
-            className="try-chain-beam h-full w-[28%]"
+            className="try-chain-beam h-full w-[22%]"
             style={{
-              background: "linear-gradient(90deg, transparent 0%, rgb(232 188 118 / 0.14) 50%, transparent 100%)",
+              background: "linear-gradient(90deg, transparent 0%, #f6dca8 48%, #c68b40 62%, transparent 100%)",
             }}
           />
         </div>
